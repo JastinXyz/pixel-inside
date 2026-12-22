@@ -32,7 +32,9 @@ Exact side view of <object with 4-6 concrete visible details: colors, materials,
 - In the prompt, pick a backdrop color the object does not have (grey for a blue bike, green for a silver one): the converter removes the background by color. Name parts that must move so they are not hidden or cropped.
 - Look at the picture before converting: view angle, cropped edges, stray logos or text. If it is off, adjust the prompt instead of patching the sprite.
 - Tell the user a generated picture may need the platform's AI content label.
-- Convert it once and save the result:
+- Choose by surface. **Hard and smooth** (vehicle, tool, shoe): convert the picture with `makeSprite`. **Skin, hair, fur, cloth, food**: do not convert, the soft gradients still look like a photo. Trace it instead: read outline points off the picture, scale them, `spline` them, then fill with flat `ramp` colors, dark outline, hair as `noise` locks with clean spikes. The picture is only a guide for proportions.
+- Compare an outside still next to an inside still. If one looks like a photo, redraw it.
+- Convert a hard object once and save the result:
 
 ```js
 const m = makeSprite('ref.png', { width: 246, seeds: [[375, 540]], keep: (x, y, rgb) => inWheel(x, y) ? false : undefined })
