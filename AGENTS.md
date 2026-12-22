@@ -1,0 +1,24 @@
+# pixel-inside
+Open source agent skill (MIT) that makes 9:16 pixel-art explainer videos from code. Used to produce `@unrendered.lab`.
+Edge over AI video tools: deterministic, free to render, consistent style.
+
+## Keep the docs current
+- A change to behavior, layout or commands updates the matching doc in the same commit.
+- Before ending a session: update Status, append one line to docs/session-log.md.
+
+| Doc | Read when |
+|---|---|
+| skills/pixel-inside/SKILL.md | always: it is the product |
+| docs/decisions.md | before changing direction |
+| docs/roadmap.md | picking the next task |
+
+## Commands
+From `skills/pixel-inside/examples/bone`: `node video.mjs still OUT.png t...`, `check`, `video OUT.mp4`. Run `check` on the example and the template after touching `lib/`.
+
+## Working rules
+- No dependencies: Node standard library and ffmpeg only.
+- Repo content in English. Conventional Commits, no AI attribution, commit or push only when asked.
+- Finished videos, covers and captions live outside the repo in `../unrendered-lab/`.
+
+## Status
+- v0.1 built: lib, template, bone example. GitHub repo is private for now.
