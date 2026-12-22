@@ -3,7 +3,7 @@
 `lib/engine.mjs`: `Buf` with `px bl rect poly line stroke disc ell ring ball cap spr`, plus `spline cells ramp noise hash ss lerp mix text`.
 `lib/kit.mjs`: `blit keys shake wipe burst brackets glitch rewindFx timeTag callouts inset synth main`. `synth()` also returns `add(t, len, fn)` for custom sounds such as an engine.
 `lib/sprite.mjs`: `makeSprite drawSprite`, picture to pixel sprite.
-`lib/flesh.mjs`: `bakeFlesh(w, h, outlines)`, lit skin from traced outlines. Overlapping outlines (hand and fingers) merge into one shape.
+`lib/flesh.mjs`: `bakeFlesh(w, h, outlines)`, lit skin from traced outlines. Overlapping outlines (hand and fingers) merge into one shape. For a face, pass `grain` 0 (last argument) and draw the light and shadow planes yourself: the default grain looks like dirt on a large area.
 
 ## Look
 
@@ -61,3 +61,17 @@ These fail most often, so draw them large and look at them.
 - Show the debris (loose cells, fat drops, sand, bacteria) and the stages: redness, fibrin and platelets, white cells, new tissue from the bottom up, scab, scar.
 - A scar keeps the shape of the wound, inside and outside. The top skin layer grows back normal; the scar sits below it.
 - Compare stills side by side with the reference video before calling it done.
+
+## Impacts
+For anything that gets hit, squeezed, bitten or dropped: a face, hand, leg, or an object.
+- Never cut straight from "about to hit" to "damaged". Use four beats: the threat arrives, contact is held in slow motion (about 0.7 s), the damage happens during that hold, then the part swings back and settles.
+- During the hold show soft and hard: flesh dents around the object and ripples outward, a ball flattens, a door or a tooth stays rigid and the flesh gives way around it.
+- Move the whole part, not only the contact point: a head tilts, a hand jerks, a leg swings. Let it overshoot once and fade out.
+- Dent, wave and tilt are one per-pixel map over the baked part. Move the particle origin and the camera with it, or the damage slides off its place.
+- Throw off what fits the part (spit, water, dust, blood) and leave a mark afterwards (redness, print of the object, swelling).
+- Give each beat its own sound: hit, low rumble during the hold, crack at the damage, release.
+
+## Faces
+- Draw the whole head, not a mouth on blank skin: eyes, brows, nose, ears and jaw corners make the anatomy readable and carry the reaction.
+- Proportions, front view: brow to nose base equals nose base to chin; the mouth line sits a third of the way from nose to chin; eyes are one eye-width apart.
+- Bake one face per expression (calm, sees it coming, eyes shut, in pain) and keep the teeth at the same place in all of them.

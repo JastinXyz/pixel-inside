@@ -9,3 +9,5 @@
 - 2026-12-22: shark bite redrawn after comparing it with the reference video: traced leg, torn layered tissue, healing stages, matching scar. Rules added to references/drawing.md.
 - 2026-12-22: Added caption rules for search to SKILL.md.
 - 2026-12-22: fifth video (finger in a door, side cut of a fingertip). Added `lib/flesh.mjs` for traced skin shapes.
+- 2026-12-22: sixth video (knocked-out tooth, side cut of tooth, socket and lip). `bakeFlesh` got a `grain` option (0 = clean tone planes for faces).
+- 2026-12-22: added rules for impacts (any body part or object), faces and friendly covers. Redrew the covers of videos four, five and six.

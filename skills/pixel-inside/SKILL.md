@@ -23,6 +23,7 @@ Everything on screen is drawn by code (plus an optional reference picture turned
 
 ## Rules
 
+- Cover: use the outside scene just before it happens (the ball next to the face, the door about to close). No blood, wounds, scars or organs. Put the title below the main object, not over it: a small first line, then the topic in large letters.
 - Caption, pinned comment and cover use the same language as the labels in the video. Do not mix in a second language.
 - Caption, written for search:
   - First line: the question a viewer would type ("What happens inside your leg when a shark bites?"), then the hook. It must work when the rest is cut off.

@@ -23,4 +23,4 @@ From `skills/pixel-inside/examples/bone`: `node video.mjs still OUT.png t...`, `
 ## Status
 - v0.1 built: lib, template, bone example. GitHub repo is private for now.
 - Second video (scooter engine on a dyno) done. It added `lib/sprite.mjs` and the "Outside scenes" rules.
-- Videos three (eardrum), four (shark bite) and five (finger in a door) done, all drawn fully in code. Five added `lib/flesh.mjs`.
+- Videos three (eardrum), four (shark bite), five (finger in a door) and six (knocked-out tooth) done, all drawn fully in code. Five added `lib/flesh.mjs`, six its `grain` option.
