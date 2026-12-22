@@ -5,6 +5,8 @@ import{once}from'node:events'
 import{tmpdir}from'node:os'
 import{join}from'node:path'
 import{Buf,clamp,lerp,ss,mix,hash,text,textW}from'./engine.mjs'
+// tall phones crop up to about 110 px off each side, and app menus cover the top: keep text and insets inside SAFE
+export const SAFE={x:120,y:230}
 export const W=1080,H=1920,FPS=60,S=new Buf(W,H)
 export const keys=(k,t)=>{let i=0;while(i<k.length-2&&t>=k[i+1][0])i++;const a=k[i],b=k[i+1],e=ss(a[0],b[0],t);return a.slice(1).map((v,j)=>lerp(v,b[j+1],e))}
 export const shake=(t,a,s=3)=>[(hash(Math.floor(t*60),s)-.5)*a,(hash(Math.floor(t*60),s+1)-.5)*a]
@@ -16,12 +18,12 @@ export function rewindFx(t){for(let y=0;y<H;y+=10)for(let q=0;q<5;q++)for(let x=
 export const glitch=t=>{const f=Math.floor(t*30);return y=>{const b=Math.floor(y/60);return((hash(b,f)-.5)*(hash(b,f+7)>.6?180:16))|0}}
 export function burst(cx,cy,q,t,col=0xfff6dc,dark=.5){for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=(x/6|0)*6,Y=(y/6|0)*6,a=Math.atan2(Y-cy,X-cx),d=Math.hypot(X-cx,Y-cy),r=hash(Math.floor(a*22),Math.floor(t*20)),i=y*W+x;S.d[i]=r>.7&&d>lerp(660,320,q)+r*160?mix(S.d[i],col,.85):mix(S.d[i],0x120a14,dark*q)}}
 export function brackets(cx,cy,r,t){const L=60;if(Math.floor(t*8)%4)for(const a of[-1,1])for(const c of[-1,1]){S.rect(cx+a*r-(a>0?L:0),cy+c*r,L,9,0xd8fff0);S.rect(cx+a*r-(a>0?9:0),cy+c*r-(c>0?L:0),9,L,0xd8fff0)}}
-export function timeTag(t,list){for(const[a,b,s]of list)if(t>=a+.06&&t<b){const ic=s.match(/^[<>]+/)[0];text(S,ic,50,140,5);text(S,s.slice(ic.length+1),50+ic.length*30+14,140,5)}}
+export function timeTag(t,list){for(const[a,b,s]of list)if(t>=a+.06&&t<b){const ic=s.match(/^[<>]+/)[0];text(S,ic,SAFE.x,SAFE.y,5);text(S,s.slice(ic.length+1),SAFE.x+ic.length*30+14,SAFE.y,5)}}
 export function callouts(t,cam,list){for(const[a,b,s,x,y,wx,wy]of list)if(t>=a&&t<b-.12){const q=ss(a,a+.25,t),n=Math.min(s.length,Math.floor((t-a-.12)*32)),[sx,sy]=toScreen(cam,wx,wy)
   const ex=lerp(sx,clamp(sx,x+10,x+textW(s,5)-10),q),ey=lerp(sy,sy>y?y+52:y-14,q),L=Math.ceil(Math.hypot(ex-sx,ey-sy)/3)||1
   for(const[k,c]of[[10,0x0b0a10],[4,0xffffff]])for(let i=0;i<=L;i++)S.rect(lerp(sx,ex,i/L)-k/2,lerp(sy,ey,i/L)-k/2,k,k,c)
   S.rect(sx-12,sy-12,24,24,0x0b0a10);S.rect(sx-7,sy-7,14,14,0xffffff);if(n>0)text(S,s.slice(0,n),x,y,5)}}
-export function inset(src,q){if(q<=0)return;const w=src.w*5,h=src.h*5,x0=Math.round(lerp(W+20,W-w-50,q)),y0=130;S.rect(x0-15,y0-15,w+30,h+30,0x0b0a10);S.rect(x0-10,y0-10,w+20,h+20,0xf4ecd8);for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(x0+x<W)S.d[(y0+y)*W+x0+x]=src.d[(y/5|0)*src.w+(x/5|0)]}
+export function inset(src,q){if(q<=0)return;const w=src.w*5,h=src.h*5,x0=Math.round(lerp(W+20,W-w-SAFE.x,q)),y0=SAFE.y-10;S.rect(x0-15,y0-15,w+30,h+30,0x0b0a10);S.rect(x0-10,y0-10,w+20,h+20,0xf4ecd8);for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(x0+x<W)S.d[(y0+y)*W+x0+x]=src.d[(y/5|0)*src.w+(x/5|0)]}
 
 export function synth(dur){const SR=44100,N=dur*SR,L=new Float32Array(N),R=new Float32Array(N)
   const add=(t,len,fn,pan=0)=>{const s=Math.round(t*SR);for(let i=0;i<len*SR;i++){const v=fn(i/SR,i),k=(s+i)%N;L[k]+=v*(1-Math.max(0,pan));R[k]+=v*(1+Math.min(0,pan))}}

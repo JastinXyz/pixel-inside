@@ -7,6 +7,7 @@ import{once}from'node:events'
 import{tmpdir}from'node:os'
 import{join}from'node:path'
 import{Buf,text,textW}from'./engine.mjs'
+import{SAFE}from'./kit.mjs'
 const[,,video,cover,handle='']=process.argv,name=handle.replace(/^@/,'').toUpperCase()
 if(!video||!cover)throw Error('usage: publish.mjs video.mp4 cover.png [handle]')
 if(/[^A-Z0-9._]/.test(name))throw Error('handle may only hold letters, digits, dot and underscore')
@@ -19,8 +20,8 @@ function mark(icons,file){const w=icons.length*(9*K+GAP)+textW(name,K)+2*K,h=11*
   if(spawnSync('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',`${w}x${h}`,'-i','-','-frames:v','1',file],{input:o,stdio:['pipe','inherit','inherit']}).status)throw Error('watermark failed')}
 const d=mkdtempSync(join(tmpdir(),'px-'))
 async function out(app,icons,withCover){const inp=['-i',video],f=[];let v='0:v',n=1
-  if(name){const p=join(d,app+'.png');mark(icons,p);inp.push('-i',p);f.push(`[${v}][${n++}:v]overlay=50:212[w]`);v='w'} // under the time tag, clear of labels and app buttons
+  if(name){const p=join(d,app+'.png');mark(icons,p);inp.push('-i',p);f.push(`[${v}][${n++}:v]overlay=${SAFE.x-K}:${SAFE.y+62}[w]`);v='w'} // under the time tag, clear of labels and app buttons
   if(withCover){inp.push('-i',cover);f.push(`[${v}][${n}:v]overlay=enable='lt(n,2)'[c]`);v='c'}
-  const to=video.replace(/\.mp4$/,'')+`-${app}.mp4`,args=f.length?['-filter_complex',f.join(';'),'-map',`[${v}]`,'-map','0:a?','-c:v','libx264','-crf','17','-pix_fmt','yuv420p','-c:a','copy']:['-c','copy']
+  const to=video.replace(/\.mp4$/,'')+`-${app}.mp4`,args=f.length?['-filter_complex',f.join(';'),'-map',`[${v}]`,'-map','0:a?','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-c:a','copy']:['-c','copy']
   const[c]=await once(spawn('ffmpeg',['-v','error','-y',...inp,...args,'-movflags','+faststart',to],{stdio:'inherit'}),'close');if(c)throw Error(app+' failed');console.log(to)}
 try{await Promise.all([out('tiktok',['tiktok','instagram'],true),out('instagram',['instagram'],false)])}finally{rmSync(d,{recursive:true})}

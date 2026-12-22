@@ -14,7 +14,9 @@
 
 ## Layout (1080x1920)
 
-- Time tag top left at y 140, inset top right, labels between y 330 and 1450. Apps cover the bottom 370 px and the right edge.
+- Tall phones scale the video to fill the screen and crop up to about 110 px off the left and right. App menus cover the top 220 px and the bottom 370 px. The web player shows everything, so a desktop preview hides this.
+- Keep every label, inset, main object and cover text inside x 120-960. `SAFE` in `lib/kit.mjs` places the time tag, inset and watermark; labels go between y 400 and 1500.
+- Check stills with the sides cut off: `ffmpeg -i still.png -vf crop=iw*0.8:ih out.png` (one frame per still).
 - Font is uppercase A-Z, 0-9 and a little punctuation. Unknown characters are skipped silently.
 
 ## Outside scenes
