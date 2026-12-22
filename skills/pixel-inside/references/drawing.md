@@ -3,6 +3,7 @@
 `lib/engine.mjs`: `Buf` with `px bl rect poly line stroke disc ell ring ball cap spr`, plus `spline cells ramp noise hash ss lerp mix text`.
 `lib/kit.mjs`: `blit keys shake wipe burst brackets glitch rewindFx timeTag callouts inset synth main`. `synth()` also returns `add(t, len, fn)` for custom sounds such as an engine.
 `lib/sprite.mjs`: `makeSprite drawSprite`, picture to pixel sprite.
+`lib/flesh.mjs`: `bakeFlesh(w, h, outlines)`, lit skin from traced outlines. Overlapping outlines (hand and fingers) merge into one shape.
 
 ## Look
 

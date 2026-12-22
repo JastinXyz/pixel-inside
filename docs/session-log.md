@@ -8,3 +8,4 @@
 - 2026-12-22: fourth video (shark bite) built outside the repo, no lib change. Learned: with fast motion at the loop point `check` reports a high seam (23%); compare it with the difference between neighbouring frames before calling it a jump.
 - 2026-12-22: shark bite redrawn after comparing it with the reference video: traced leg, torn layered tissue, healing stages, matching scar. Rules added to references/drawing.md.
 - 2026-12-22: Added caption rules for search to SKILL.md.
+- 2026-12-22: fifth video (finger in a door, side cut of a fingertip). Added `lib/flesh.mjs` for traced skin shapes.
