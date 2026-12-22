@@ -5,3 +5,6 @@
 - 2026-12-22: Added `lib/publish.mjs`: upload files for TikTok and Instagram with optional watermark, cover in the first 2 frames for TikTok.
 - 2026-12-22: Phones cropped the sides of the video. Added `SAFE` margins for tag, inset, watermark and labels; re-rendered both videos.
 - 2026-12-22: Third video (cotton swab and eardrum, in `../unrendered-lab/03-eardrum/`). A converted ear photo looked like a photo, so it was redrawn by tracing.
+- 2026-12-22: fourth video (shark bite) built outside the repo, no lib change. Learned: with fast motion at the loop point `check` reports a high seam (23%); compare it with the difference between neighbouring frames before calling it a jump.
+- 2026-12-22: shark bite redrawn after comparing it with the reference video: traced leg, torn layered tissue, healing stages, matching scar. Rules added to references/drawing.md.
+- 2026-12-22: Added caption rules for search to SKILL.md.

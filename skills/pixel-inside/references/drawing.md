@@ -48,6 +48,15 @@ writeFileSync('ref.json', JSON.stringify(m))   // later: drawSprite(buf, m, x, y
 
 These fail most often, so draw them large and look at them.
 
-- Limb: one continuous shape through points with radii, shaded across its width. Stacked capsules look like knees.
+- Limb seen whole (leg, foot, arm): trace ONE outline of 30 or more points that includes the joints: knee, calf bulge, narrow ankle, heel, arch. Light it from a blurred copy of the shape in 5 or 6 hard steps without dither, then draw kneecap, tendon, muscle edge, ankle bone, toes and nails on top. A tube with a width per point reads as a sausage; keep that for a limb that is mostly hidden.
+- Check the pose first: what does the body rest on, which way do knee and foot point, what is in front of what?
 - Hand: a wide palm first, fingers side by side from an arc of knuckles, different lengths, thumb from the side near the wrist, then nails and joint creases. Fingers fanning out of one point look like a spider.
 - A break: shift the lower part sideways. A plain bend reads as a joint.
+
+## Wounds
+
+- Tissue never tears along a clean line. Give each side its own noisy edge, and let each muscle bundle end at another depth.
+- Fill the layers: flat dead cells on top, round cells, a dark bottom row, a wavy membrane, capillary loops, a nerve, a vessel with moving cells, fat, muscle.
+- Show the debris (loose cells, fat drops, sand, bacteria) and the stages: redness, fibrin and platelets, white cells, new tissue from the bottom up, scab, scar.
+- A scar keeps the shape of the wound, inside and outside. The top skin layer grows back normal; the scar sits below it.
+- Compare stills side by side with the reference video before calling it done.

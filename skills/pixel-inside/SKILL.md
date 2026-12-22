@@ -24,6 +24,13 @@ Everything on screen is drawn by code (plus an optional reference picture turned
 ## Rules
 
 - Caption, pinned comment and cover use the same language as the labels in the video. Do not mix in a second language.
+- Caption, written for search:
+  - First line: the question a viewer would type ("What happens inside your leg when a shark bites?"), then the hook. It must work when the rest is cut off.
+  - Second paragraph: one or two plain sentences that contain the other search words (injury, treatment, healing, scar). No keyword lists.
+  - Keep the note on what is simplified to a few words ("Simplified, not to scale"). At most one checked fact.
+  - Five hashtags or fewer, all about what is on screen. Skip broad ones such as #science.
+  - Sources and the question to viewers go in the pinned comment, not in the caption.
+  - Do not claim that a keyword is popular without data. Suggest that the user checks the app's search suggestions.
 - Never mix the watermark into `frame(t)`. It is added by `publish.mjs`, so the clean video stays clean.
 - `frame(t)` is a pure function of time. No state between frames, no `Math.random` (use `hash`). This is what makes rewind, parallel rendering and the loop work.
 - Text is 1-2 simple words per label (English, or the audience's own slang for a local topic), about 10 labels, plus the time tag. No subtitles: if a scene needs a sentence, fix the drawing.
