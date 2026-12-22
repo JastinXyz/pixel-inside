@@ -1,6 +1,6 @@
 # pixel-inside
 
-An agent skill for making pixel-art "what happens inside" videos for TikTok, Reels and Shorts. Every pixel and every sound comes from code: no image model, no video model, no npm install.
+An agent skill for making pixel-art "what happens inside" videos for TikTok, Reels and Shorts. Pictures and sound come from code: no video model, no npm install. A reference picture for a familiar object, such as a motorbike, is optional.
 
 ![Frames from the broken bone example](docs/preview.png)
 
@@ -30,7 +30,7 @@ node video.mjs video bone.mp4                         # full render
 |---|---|
 | `skills/pixel-inside/SKILL.md` | Workflow and rules the agent follows |
 | `skills/pixel-inside/references/` | How to pick a topic, structure 32 s, and draw |
-| `skills/pixel-inside/lib/` | Rasterizer, camera, transitions, labels, chiptune synth, encoder |
+| `skills/pixel-inside/lib/` | Rasterizer, camera, transitions, labels, picture-to-sprite converter, chiptune synth, encoder |
 | `skills/pixel-inside/template/` | Smallest complete video to start from |
 | `skills/pixel-inside/examples/bone/` | Full example: a broken bone healing |
 

@@ -13,7 +13,7 @@ Edge over AI video tools: deterministic, free to render, consistent style.
 | docs/roadmap.md | picking the next task |
 
 ## Commands
-From `skills/pixel-inside/examples/bone`: `node video.mjs still OUT.png t...`, `check`, `video OUT.mp4`. Run `check` on the example and the template after touching `lib/`.
+From `skills/pixel-inside/examples/bone`: `node video.mjs still OUT.png t...`, `check`, `video OUT.mp4`. Run `check` on the example and the template after touching `lib/`, and `node lib/sprite.test.mjs` after touching the sprite tool.
 
 ## Working rules
 - No dependencies: Node standard library and ffmpeg only.
@@ -22,3 +22,4 @@ From `skills/pixel-inside/examples/bone`: `node video.mjs still OUT.png t...`, `
 
 ## Status
 - v0.1 built: lib, template, bone example. GitHub repo is private for now.
+- Second video (scooter engine on a dyno) done. It added `lib/sprite.mjs` and the "Outside scenes" rules.

@@ -32,7 +32,7 @@ export function synth(dur){const SR=44100,N=dur*SR,L=new Float32Array(N),R=new F
   const nz=(t,len,v,c0,c1,env=x=>1-x)=>{let y=0,z=0;const sd=Math.round(t*999);add(t,len,(x,i)=>{const c=lerp(c0,c1,x/len);y+=c*((hash(i,sd)*2-1)-y);z+=c*(y-z);return z*v*env(x/len)*3})}
   const wav=()=>{const o=Buffer.alloc(44+N*4);o.write('RIFF',0);o.writeUInt32LE(36+N*4,4);o.write('WAVEfmt ',8);o.writeUInt32LE(16,16);o.writeUInt16LE(1,20);o.writeUInt16LE(2,22);o.writeUInt32LE(SR,24);o.writeUInt32LE(SR*4,28);o.writeUInt16LE(4,32);o.writeUInt16LE(16,34);o.write('data',36);o.writeUInt32LE(N*4,40)
     for(let i=0;i<N;i++){o.writeInt16LE(Math.tanh(L[i]*1.3)*25000|0,44+i*4);o.writeInt16LE(Math.tanh(R[i]*1.3)*25000|0,46+i*4)}return o}
-  return{note,bass,sweep,nz,sq,wav}}
+  return{add,note,bass,sweep,nz,sq,wav}}
 
 const enc=(a,o)=>spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','bgr0','-s',`${W}x${H}`,...a,o],{stdio:['pipe','inherit','inherit']})
 async function pipe(p,ts,frame){for(const t of ts){frame(t);if(!p.stdin.write(Buffer.from(Buffer.from(S.d.buffer))))await once(p.stdin,'drain')}p.stdin.end();const[c]=await once(p,'close');if(c)throw Error('ffmpeg exit '+c)}

@@ -1,7 +1,8 @@
 # Drawing
 
 `lib/engine.mjs`: `Buf` with `px bl rect poly line stroke disc ell ring ball cap spr`, plus `spline cells ramp noise hash ss lerp mix text`.
-`lib/kit.mjs`: `blit keys shake wipe burst brackets glitch rewindFx timeTag callouts inset synth main`.
+`lib/kit.mjs`: `blit keys shake wipe burst brackets glitch rewindFx timeTag callouts inset synth main`. `synth()` also returns `add(t, len, fn)` for custom sounds such as an engine.
+`lib/sprite.mjs`: `makeSprite drawSprite`, picture to pixel sprite.
 
 ## Look
 
@@ -15,6 +16,20 @@
 
 - Time tag top left at y 140, inset top right, labels between y 330 and 1450. Apps cover the bottom 370 px and the right edge.
 - Font is uppercase A-Z, 0-9 and a little punctuation. Unknown characters are skipped silently.
+
+## Outside scenes
+
+- Keep them small: one object in one plain room (test bench, workshop, table), or a close-up. No streets, no full bodies.
+- Objects people know by heart come from a picture. Ask the user for one they own or generated: straight side view, whole object in frame, plain background, even light, at least 1500 px wide, no logos.
+- Convert it once and save the result:
+
+```js
+const m = makeSprite('ref.png', { width: 246, seeds: [[375, 540]], keep: (x, y, rgb) => inWheel(x, y) ? false : undefined })
+writeFileSync('ref.json', JSON.stringify(m))   // later: drawSprite(buf, m, x, y)
+```
+
+- `seeds` clears backdrop trapped inside the object. `keep` returning false cuts out parts that move (wheel spokes, fans), so code can draw them behind the sprite. Source x, y times `m.k` gives sprite position.
+- Leave 200 px or more of width for the object, and give the wall a middle tone so dark parts stay readable.
 
 ## Hands and limbs
 
