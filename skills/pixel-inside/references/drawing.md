@@ -21,6 +21,15 @@
 
 - Keep them small: one object in one plain room (test bench, workshop, table), or a close-up. No streets, no full bodies.
 - Objects people know by heart come from a picture. Ask the user for one they own or generated: straight side view, whole object in frame, plain background, even light, at least 1500 px wide, no logos.
+- If a shape is hard to draw and looks wrong after one retry, stop redrawing. Give the user a copy-paste image prompt, say why, and ask for the file path. Template:
+
+```
+Exact side view of <object with 4-6 concrete visible details: colors, materials, parts>, facing right. No people, no logos, no text. <Moving parts, e.g. both wheels> perfectly round and fully visible, camera level with the object, no perspective distortion, even studio lighting, plain light grey background, full object in frame, sharp details, landscape 3:2.
+```
+
+- In the prompt, pick a backdrop color the object does not have (grey for a blue bike, green for a silver one): the converter removes the background by color. Name parts that must move so they are not hidden or cropped.
+- Look at the picture before converting: view angle, cropped edges, stray logos or text. If it is off, adjust the prompt instead of patching the sprite.
+- Tell the user a generated picture may need the platform's AI content label.
 - Convert it once and save the result:
 
 ```js
