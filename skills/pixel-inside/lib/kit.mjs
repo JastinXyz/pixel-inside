@@ -44,7 +44,9 @@ export async function main(file,{dur,frame,audio}){const[,,mode,out,...rest]=pro
   if(mode==='check'){ // every half second must draw, and the last frame must run into the first
     const snap=t=>{frame(t);return S.d.slice()},a=snap(0),z=snap(dur-1/FPS);let n=0;for(let i=0;i<a.length;i++)if(a[i]!==z[i])n++
     for(let t=0;t<dur;t+=.5){const f=snap(t),c=f[0];if(f.every(v=>v===c))throw Error('blank frame at '+t)}
-    const pct=100*n/a.length;console.log(`frames ok, loop seam differs in ${pct.toFixed(1)}% of pixels`);if(pct>35)throw Error('loop seam jumps: make the last frame continue into frame 0')}
+    const y=snap(dur-2/FPS);let m=0;for(let i=0;i<y.length;i++)if(y[i]!==z[i])m++
+    // a fast scene changes a lot in every frame, so the seam is judged against the step just before it
+    const pct=100*n/a.length,usual=100*m/a.length;console.log(`frames ok, loop seam differs in ${pct.toFixed(1)}% of pixels, a normal step in ${usual.toFixed(1)}%`);if(pct>Math.max(35,usual*1.25))throw Error('loop seam jumps: make the last frame continue into frame 0')}
   if(mode==='part'){const[a,b]=rest.map(Number);await pipe(enc(['-r',''+FPS,'-i','-','-c:v','libx264','-preset','veryfast','-crf','19','-threads','2','-pix_fmt','yuv420p'],out),Array.from({length:b-a},(_,i)=>(a+i)/FPS),frame)}
   if(mode==='video'){const N=dur*FPS,n=6,d=mkdtempSync(join(tmpdir(),'px-'))
     try{const codes=await Promise.all(Array.from({length:n},async(_,i)=>(await once(spawn('node',[file,'part',join(d,i+'.mp4'),''+Math.round(i*N/n),''+Math.round((i+1)*N/n)],{stdio:'inherit'}),'close'))[0]))

@@ -23,3 +23,4 @@
 - 2026-12-23: video 14 revised after review: gloomy sunset became a bright midday, and the status inset now reuses the detailed outside hand at 2 px per pixel (`inset(src,q,k)` takes a pixel size, default 5).
 - 2026-12-23: video 14 revised again: the outside hit did not feel real. Added `stab` and `bloodRun` to `lib/flesh.mjs` and the rules in "The hit seen from outside" (user asked to apply this to all future videos).
 - 2026-12-23: video 14, inside reworked on request (blurred real places behind the cut, light and shadow, stretching fibres, tunnel wall, richer healing). Rules in "Depth inside the body".
+- 2026-12-23: fifteenth video (bare hand dragged over asphalt) built. The inside starts upside down with the road below and turns when the hand turns. `check` now judges the loop seam against a normal step, because a rushing road changes over 35% of the pixels in every frame.
