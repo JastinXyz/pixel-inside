@@ -13,3 +13,5 @@
 - 2026-12-22: added rules for impacts (any body part or object), faces and friendly covers. Redrew the covers of videos four, five and six.
 - 2026-12-23: seventh video (leg breaks through a lava crust; burn front, dead layer shaved off, meshed skin graft).
 - 2026-12-23: eighth video (airsoft BB in the eye; side cut of the eyeball bent by one displacement function, torn iris, blood that settles and drains, iris sewn back).
+- 2026-12-23: ninth video (lightning strike; the camera follows the current down the arm to a four-chamber heart that stops, quivers, is pumped, shocked and beats again; fern mark that fades).
+- 2026-12-23: tenth video (heel on a broken glass; the tip snaps off and stays in, gets walled in, shows on an x-ray, is pulled out with tweezers; tissue fills from the deep end).
