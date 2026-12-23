@@ -34,13 +34,14 @@ export function synth(dur){const SR=44100,N=dur*SR,L=new Float32Array(N),R=new F
   const nz=(t,len,v,c0,c1,env=x=>1-x)=>{let y=0,z=0;const sd=Math.round(t*999);add(t,len,(x,i)=>{const c=lerp(c0,c1,x/len);y+=c*((hash(i,sd)*2-1)-y);z+=c*(y-z);return z*v*env(x/len)*3})}
   const wav=()=>{const o=Buffer.alloc(44+N*4);o.write('RIFF',0);o.writeUInt32LE(36+N*4,4);o.write('WAVEfmt ',8);o.writeUInt32LE(16,16);o.writeUInt16LE(1,20);o.writeUInt16LE(2,22);o.writeUInt32LE(SR,24);o.writeUInt32LE(SR*4,28);o.writeUInt16LE(4,32);o.writeUInt16LE(16,34);o.write('data',36);o.writeUInt32LE(N*4,40)
     for(let i=0;i<N;i++){o.writeInt16LE(Math.tanh(L[i]*1.3)*25000|0,44+i*4);o.writeInt16LE(Math.tanh(R[i]*1.3)*25000|0,46+i*4)}return o}
-  return{add,note,bass,sweep,nz,sq,wav}}
+  return{add,note,bass,sweep,nz,sq,wav,L,R}}
 
 const enc=(a,o)=>spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','bgr0','-s',`${W}x${H}`,...a,o],{stdio:['pipe','inherit','inherit']})
 async function pipe(p,ts,frame){for(const t of ts){frame(t);if(!p.stdin.write(Buffer.from(Buffer.from(S.d.buffer))))await once(p.stdin,'drain')}p.stdin.end();const[c]=await once(p,'close');if(c)throw Error('ffmpeg exit '+c)}
-// CLI: still OUT.png t... | check | video OUT.mp4
+// CLI: still OUT.png t... | check | audio OUT.wav | video OUT.mp4
 export async function main(file,{dur,frame,audio}){const[,,mode,out,...rest]=process.argv
   if(mode==='still'){const ts=rest.map(Number),c=Math.min(6,ts.length);await pipe(enc(['-r','1','-i','-','-vf',`scale=${ts.length>2?360:540}:-1:flags=area,tile=${c}x${Math.ceil(ts.length/c)}`,'-frames:v','1'],out),ts,frame)}
+  if(mode==='audio')writeFileSync(out,audio())
   if(mode==='check'){ // every half second must draw, and the last frame must run into the first
     const snap=t=>{frame(t);return S.d.slice()},a=snap(0),z=snap(dur-1/FPS);let n=0;for(let i=0;i<a.length;i++)if(a[i]!==z[i])n++
     for(let t=0;t<dur;t+=.5){const f=snap(t),c=f[0];if(f.every(v=>v===c))throw Error('blank frame at '+t)}

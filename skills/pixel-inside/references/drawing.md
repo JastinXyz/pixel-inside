@@ -80,6 +80,11 @@ For anything that gets hit, squeezed, bitten or dropped: a face, hand, leg, or a
 - Dent, wave and tilt are one per-pixel map over the baked part. Move the particle origin and the camera with it, or the damage slides off its place.
 - Throw off what fits the part (spit, water, dust, blood) and leave a mark afterwards (redness, print of the object, swelling).
 - Give each beat its own sound: hit, low rumble during the hold, crack at the damage, release.
+- Use `studio(dur)` from `lib/beat.mjs` for the sound: music and effects have separate buses, effects lose their piercing highs, music dips a little under an effect instead of stopping, and the result lands near -14 LUFS.
+- Never switch the music off during the action. Change its parts with `groove([[from, to, 'parts']])`: thin before the hit, full after it.
+- Make at least two moments where the effects are the drums: put the damage (bites, cracks) and the repair (layers, bones, stitches) on the 120 bpm grid (`grid(t)`, a sixteenth is .125 s) in the picture too, and give the accents a note from `chord(t)`. Lead into them with `riser`, and leave a short gap after the biggest hit.
+- The hook must not get stiff because of the beat. Open with one single big hit (`boom`, strong flinch, close camera) and a quarter second without music, then let the attack speed up freely with only its accents on the grid, and bring the full music in when the damage is revealed.
+- `node video.mjs audio OUT.wav` prints the level of music and effects for every second. Effects may be up to about 4 dB louder at the biggest hits; elsewhere music leads. Check loudness with ffmpeg `ebur128`.
 
 ## The hit seen from outside
 The first two seconds decide whether the viewer winces. A dark ellipse with red dots on top of unchanged skin looks like a sticker. The skin has to react.
