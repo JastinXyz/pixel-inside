@@ -11,3 +11,5 @@
 - 2026-12-22: fifth video (finger in a door, side cut of a fingertip). Added `lib/flesh.mjs` for traced skin shapes.
 - 2026-12-22: sixth video (knocked-out tooth, side cut of tooth, socket and lip). `bakeFlesh` got a `grain` option (0 = clean tone planes for faces).
 - 2026-12-22: added rules for impacts (any body part or object), faces and friendly covers. Redrew the covers of videos four, five and six.
+- 2026-12-23: seventh video (leg breaks through a lava crust; burn front, dead layer shaved off, meshed skin graft).
+- 2026-12-23: eighth video (airsoft BB in the eye; side cut of the eyeball bent by one displacement function, torn iris, blood that settles and drains, iris sewn back).
