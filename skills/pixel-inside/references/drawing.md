@@ -3,7 +3,7 @@
 `lib/engine.mjs`: `Buf` with `px bl rect poly line stroke disc ell ring ball cap spr`, plus `spline cells ramp noise hash ss lerp mix text`.
 `lib/kit.mjs`: `blit keys shake wipe burst brackets glitch rewindFx timeTag callouts inset synth main`. `synth()` also returns `add(t, len, fn)` for custom sounds such as an engine.
 `lib/sprite.mjs`: `makeSprite drawSprite`, picture to pixel sprite.
-`lib/flesh.mjs`: `bakeFlesh(w, h, outlines)`, lit skin from traced outlines. Overlapping outlines (hand and fingers) merge into one shape. For a face, pass `grain` 0 (last argument) and draw the light and shadow planes yourself: the default grain looks like dirt on a large area.
+`lib/flesh.mjs`: `stab` and `bloodRun` (see "The hit seen from outside"), and `bakeFlesh(w, h, outlines)`, lit skin from traced outlines. Overlapping outlines (hand and fingers) merge into one shape. For a face, pass `grain` 0 (last argument) and draw the light and shadow planes yourself: the default grain looks like dirt on a large area.
 
 ## Look
 
@@ -62,6 +62,16 @@ These fail most often, so draw them large and look at them.
 - A scar keeps the shape of the wound, inside and outside. The top skin layer grows back normal; the scar sits below it.
 - Compare stills side by side with the reference video before calling it done.
 
+## Depth inside the body
+The inside has to look as alive as the outside. Check these before calling it done.
+- Never leave a plain colour behind the cross-section. Draw the real place out of focus (sky and grass, operating lamps, a hospital window at night, a morning window): large simple shapes, box blur, then back to a limited dithered palette. Change it with the time jumps and let it drift slowly.
+- Light comes from the open side: brighter near the surface, darker with depth and towards the sides. The object throws a shadow on the tissue next to it. Wet spots glint near the wound.
+- Round the muscle bundles: light in the middle, dark between them.
+- Tissue resists. Layers are dragged along with the tip, fibres stretch over it and snap one by one, fat bursts into drops, bone throws splinters, and a short ripple runs out from every hit.
+- An open hole is a tunnel, not a black gap: show its back wall with the same layers, curved and darker, light falling in, dust, clots, and torn fibres hanging from both sides.
+- Hanging fibres need random side, length, angle and gaps. Mirrored pairs look like a fish bone.
+- Healing in order: clots and a fibrin net, immune cells, builder cells pulling threads, new vessels sprouting from the healthy side (around bone and tendon, never across them), then woven tissue that fades into normal tissue. Uneven lines; a regular zigzag looks like knitting.
+
 ## Impacts
 For anything that gets hit, squeezed, bitten or dropped: a face, hand, leg, or an object.
 - Never cut straight from "about to hit" to "damaged". Use four beats: the threat arrives, contact is held in slow motion (about 0.7 s), the damage happens during that hold, then the part swings back and settles.
@@ -70,6 +80,19 @@ For anything that gets hit, squeezed, bitten or dropped: a face, hand, leg, or a
 - Dent, wave and tilt are one per-pixel map over the baked part. Move the particle origin and the camera with it, or the damage slides off its place.
 - Throw off what fits the part (spit, water, dust, blood) and leave a mark afterwards (redness, print of the object, swelling).
 - Give each beat its own sound: hit, low rumble during the hold, crack at the damage, release.
+
+## The hit seen from outside
+The first two seconds decide whether the viewer winces. A dark ellipse with red dots on top of unchanged skin looks like a sticker. The skin has to react.
+- `stab(b, x, y, {up, hole, tear, red, wet, k})` in `lib/flesh.mjs` bends the skin that is already drawn. Call it after the body part and before the object. `bloodRun(b, x, y, len, w)` draws a thick run with a dark edge, a highlight and a drop at the end.
+- Order for something sharp: the skin is pushed up and held (about 0.2 s), the tip splits it, the widest part forces the hole open slowly (about 0.3 s), then it breaks free and the skin snaps back tight around the narrow part and wobbles.
+- The size of the hole follows the width of the object at skin level in every frame.
+- Tears have unequal lengths and angles. Even spikes look like a starfish. Show raw flesh inside, a pale torn edge on the lit side and a dark one on the other.
+- Lines on the skin (veins, tendons, creases) bend away from the hole, and redness spreads around it.
+- The object casts a shadow on the body, not on the sky. Blood wells up over its foot, runs down it along its length and drips off the end.
+- Flying blood is many small drops with short tails, plus a few larger ones: some at the split, most when it breaks free. Spatter on the skin points away from the hole.
+- The whole body part answers: fingers curl and spread, the hand is pushed, jerks, then trembles.
+- Zoom in on the contact while the skin holds, pull back when it breaks free, and let the move into the body start at the hole itself.
+- Blunt, hot or cold damage has no hole, but the same order holds: contact, the skin resists, it gives way, the body part reacts.
 
 ## Faces
 - Draw the whole head, not a mouth on blank skin: eyes, brows, nose, ears and jaw corners make the anatomy readable and carry the reaction.

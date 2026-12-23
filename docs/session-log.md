@@ -21,3 +21,5 @@
 - 2026-12-23: thirteenth video (car over a foot) built. Bones are rigid pieces placed on a tissue picture that is squeezed between a moving top line and the sole. Lesson: bones must be paler than fat and drawn above loose blood cells, or the breaks cannot be read.
 - 2026-12-23: fourteenth video (arrow through the hand) built. First outside scene seen through the viewer's own eyes: the threat flies at the camera and stops in front of it. Request behind it: the place itself should feel dangerous, as in the lava video.
 - 2026-12-23: video 14 revised after review: gloomy sunset became a bright midday, and the status inset now reuses the detailed outside hand at 2 px per pixel (`inset(src,q,k)` takes a pixel size, default 5).
+- 2026-12-23: video 14 revised again: the outside hit did not feel real. Added `stab` and `bloodRun` to `lib/flesh.mjs` and the rules in "The hit seen from outside" (user asked to apply this to all future videos).
+- 2026-12-23: video 14, inside reworked on request (blurred real places behind the cut, light and shadow, stretching fibres, tunnel wall, richer healing). Rules in "Depth inside the body".

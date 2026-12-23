@@ -36,6 +36,7 @@ Everything on screen is drawn by code (plus an optional reference picture turned
 - `frame(t)` is a pure function of time. No state between frames, no `Math.random` (use `hash`). This is what makes rewind, parallel rendering and the loop work.
 - Text is 1-2 simple words per label (English, or the audience's own slang for a local topic), about 10 labels, plus the time tag. No subtitles: if a scene needs a sentence, fix the drawing.
 - Whenever the location changes, show how we got there (a body shot, a locator inset). A cut to a new place with no explanation loses people.
+- The hit in the opening scene must hurt to look at: skin stretches, splits and snaps back, and the body part flinches. See "The hit seen from outside" in `references/drawing.md`.
 - Code draws the inside. Do not hand-draw whole people, vehicles or city streets: viewers spot every wrong proportion.
 - Own look: do not copy another creator's characters, event and shot order. Give each series its own signature.
 - Do not ship visuals that show a real person being hurt. Anatomy and cartoon injury are fine.
