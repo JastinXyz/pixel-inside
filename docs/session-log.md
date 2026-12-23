@@ -15,3 +15,5 @@
 - 2026-12-23: eighth video (airsoft BB in the eye; side cut of the eyeball bent by one displacement function, torn iris, blood that settles and drains, iris sewn back).
 - 2026-12-23: ninth video (lightning strike; the camera follows the current down the arm to a four-chamber heart that stops, quivers, is pumped, shocked and beats again; fern mark that fades).
 - 2026-12-23: tenth video (heel on a broken glass; the tip snaps off and stays in, gets walled in, shows on an x-ray, is pulled out with tweezers; tissue fills from the deep end).
+- 2026-12-23: eleventh video (hand in liquid nitrogen; fingertip where ice, thaw, blister and the dead black shell are all fronts in the distance to the skin; the shell cracks into plates and falls off).
+- 2026-12-23: `video` mode now deletes its temp folder after every render, also when a part fails. Old renders had left 1.7 GB behind.
