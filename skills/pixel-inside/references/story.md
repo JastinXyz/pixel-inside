@@ -26,6 +26,6 @@ Keep one stage for most of the video. The camera drifts and zooms, the contents 
 ## Things that work
 
 - Give cells a job people know: builders in hard hats laying bricks, carvers chewing off the bump.
-- A small inset (x-ray, body map, face) that shows the overall state.
+- A small inset (x-ray, body map, face) that shows the overall state. Draw it as carefully as the main scene, see "Status inset" in `drawing.md`.
 - One color per actor, kept for the whole video.
 - 120 bpm: beats land on every half second, so cuts and hits can too. 32 s is 16 bars and loops cleanly.

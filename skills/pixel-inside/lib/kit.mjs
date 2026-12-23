@@ -23,7 +23,7 @@ export function callouts(t,cam,list){for(const[a,b,s,x,y,wx,wy]of list)if(t>=a&&
   const ex=lerp(sx,clamp(sx,x+10,x+textW(s,5)-10),q),ey=lerp(sy,sy>y?y+52:y-14,q),L=Math.ceil(Math.hypot(ex-sx,ey-sy)/3)||1
   for(const[k,c]of[[10,0x0b0a10],[4,0xffffff]])for(let i=0;i<=L;i++)S.rect(lerp(sx,ex,i/L)-k/2,lerp(sy,ey,i/L)-k/2,k,k,c)
   S.rect(sx-12,sy-12,24,24,0x0b0a10);S.rect(sx-7,sy-7,14,14,0xffffff);if(n>0)text(S,s.slice(0,n),x,y,5)}}
-export function inset(src,q){if(q<=0)return;const w=src.w*5,h=src.h*5,x0=Math.round(lerp(W+20,W-w-SAFE.x,q)),y0=SAFE.y-10;S.rect(x0-15,y0-15,w+30,h+30,0x0b0a10);S.rect(x0-10,y0-10,w+20,h+20,0xf4ecd8);for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(x0+x<W)S.d[(y0+y)*W+x0+x]=src.d[(y/5|0)*src.w+(x/5|0)]}
+export function inset(src,q,k=5){if(q<=0)return;const w=src.w*k,h=src.h*k,x0=Math.round(lerp(W+20,W-w-SAFE.x,q)),y0=SAFE.y-10;S.rect(x0-15,y0-15,w+30,h+30,0x0b0a10);S.rect(x0-10,y0-10,w+20,h+20,0xf4ecd8);for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(x0+x<W)S.d[(y0+y)*W+x0+x]=src.d[(y/k|0)*src.w+(x/k|0)]}
 
 export function synth(dur){const SR=44100,N=dur*SR,L=new Float32Array(N),R=new Float32Array(N)
   const add=(t,len,fn,pan=0)=>{const s=Math.round(t*SR);for(let i=0;i<len*SR;i++){const v=fn(i/SR,i),k=(s+i)%N;L[k]+=v*(1-Math.max(0,pan));R[k]+=v*(1+Math.min(0,pan))}}

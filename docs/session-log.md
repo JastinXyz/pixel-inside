@@ -19,3 +19,5 @@
 - 2026-12-23: `video` mode now deletes its temp folder after every render, also when a part fails. Old renders had left 1.7 GB behind.
 - 2026-12-23: twelfth video (bare hand in space) built. New here: moving sunlight from per-pixel normals, bubbles that push the tissue aside by warping a reference picture, and a pixel portal instead of a cut. All of it lives in the video folder, not in `lib/` yet.
 - 2026-12-23: thirteenth video (car over a foot) built. Bones are rigid pieces placed on a tissue picture that is squeezed between a moving top line and the sole. Lesson: bones must be paler than fat and drawn above loose blood cells, or the breaks cannot be read.
+- 2026-12-23: fourteenth video (arrow through the hand) built. First outside scene seen through the viewer's own eyes: the threat flies at the camera and stops in front of it. Request behind it: the place itself should feel dangerous, as in the lava video.
+- 2026-12-23: video 14 revised after review: gloomy sunset became a bright midday, and the status inset now reuses the detailed outside hand at 2 px per pixel (`inset(src,q,k)` takes a pixel size, default 5).

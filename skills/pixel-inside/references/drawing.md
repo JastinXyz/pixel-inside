@@ -75,3 +75,15 @@ For anything that gets hit, squeezed, bitten or dropped: a face, hand, leg, or a
 - Draw the whole head, not a mouth on blank skin: eyes, brows, nose, ears and jaw corners make the anatomy readable and carry the reaction.
 - Proportions, front view: brow to nose base equals nose base to chin; the mouth line sits a third of the way from nose to chin; eyes are one eye-width apart.
 - Bake one face per expression (calm, sees it coming, eyes shut, in pain) and keep the teeth at the same place in all of them.
+
+## Status inset
+
+The small picture in the corner gets looked at closely, so a rough icon of a few blocks is not enough.
+
+- Reuse the detailed body part from the outside scene (nails, creases, veins, shading) instead of drawing a simpler second one.
+- Use finer pixels than the main scene: a buffer of about 120x160 with `inset(src, q, 2)`. The third argument is the screen size of one pixel, default 5.
+- Scaling the drawing down drops parts of its outline. Redraw the outline afterwards, on every filled pixel that touches the background.
+- Show the whole part with a margin: no cut-off fingertips, and the wound and the object in it both inside the frame.
+- Give it a plain dark background with a faint grid, so it stands apart from the tissue behind it.
+- Change it with every stage of the story: before, hit, object stuck, object cut, open wound, cleaned, bandage, scar. A bandage follows the outline of the body part and goes on turn by turn; it is not a flat rectangle.
+- Check all the states side by side, enlarged, before the full render.
