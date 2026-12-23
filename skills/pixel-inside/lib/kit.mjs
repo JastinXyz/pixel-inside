@@ -1,6 +1,6 @@
 // Shared plumbing: camera blit, HUD, parallel encoding, chiptune synth. Topic files only describe scenes.
 import{spawn,spawnSync}from'node:child_process'
-import{writeFileSync,mkdtempSync}from'node:fs'
+import{writeFileSync,mkdtempSync,rmSync}from'node:fs'
 import{once}from'node:events'
 import{tmpdir}from'node:os'
 import{join}from'node:path'
@@ -47,6 +47,6 @@ export async function main(file,{dur,frame,audio}){const[,,mode,out,...rest]=pro
     const pct=100*n/a.length;console.log(`frames ok, loop seam differs in ${pct.toFixed(1)}% of pixels`);if(pct>35)throw Error('loop seam jumps: make the last frame continue into frame 0')}
   if(mode==='part'){const[a,b]=rest.map(Number);await pipe(enc(['-r',''+FPS,'-i','-','-c:v','libx264','-preset','veryfast','-crf','19','-threads','2','-pix_fmt','yuv420p'],out),Array.from({length:b-a},(_,i)=>(a+i)/FPS),frame)}
   if(mode==='video'){const N=dur*FPS,n=6,d=mkdtempSync(join(tmpdir(),'px-'))
-    const codes=await Promise.all(Array.from({length:n},async(_,i)=>(await once(spawn('node',[file,'part',join(d,i+'.mp4'),''+Math.round(i*N/n),''+Math.round((i+1)*N/n)],{stdio:'inherit'}),'close'))[0]))
+    try{const codes=await Promise.all(Array.from({length:n},async(_,i)=>(await once(spawn('node',[file,'part',join(d,i+'.mp4'),''+Math.round(i*N/n),''+Math.round((i+1)*N/n)],{stdio:'inherit'}),'close'))[0]))
     if(codes.some(Boolean))throw Error('render part failed');writeFileSync(join(d,'l.txt'),codes.map((_,i)=>`file '${i}.mp4'`).join('\n'));writeFileSync(join(d,'a.wav'),audio())
-    const r=spawnSync('ffmpeg',['-v','error','-y','-f','concat','-i',join(d,'l.txt'),'-i',join(d,'a.wav'),'-c:v','copy','-c:a','aac','-b:a','192k','-t',''+dur,'-movflags','+faststart',out],{stdio:'inherit'});if(r.status)throw Error('mux failed')}}
+    const r=spawnSync('ffmpeg',['-v','error','-y','-f','concat','-i',join(d,'l.txt'),'-i',join(d,'a.wav'),'-c:v','copy','-c:a','aac','-b:a','192k','-t',''+dur,'-movflags','+faststart',out],{stdio:'inherit'});if(r.status)throw Error('mux failed')}finally{rmSync(d,{recursive:true,force:true,maxRetries:3})}}}
