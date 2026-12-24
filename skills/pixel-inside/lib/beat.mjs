@@ -6,7 +6,8 @@ export const CH=[[40,43,47],[36,40,43],[43,47,50],[38,42,45]],MEL=[76,0,79,0,78,
 export const chord=t=>CH[Math.floor(t/2+1e-6)%4]
 // nearest sixteenth
 export const grid=(t,g=.125)=>Math.round(t/g)*g
-export function studio(dur){const D=synth(dur),P=synth(dur),F=synth(dur),kicks=[],N=dur*SR
+// fx: level of all effects, duck: how far an effect turns the music down (0 = not at all)
+export function studio(dur,{fx=1,duck=.3}={}){const D=synth(dur),P=synth(dur),F=synth(dur),kicks=[],N=dur*SR
   const pluck=(t,m,len,v,pan=0,b=D)=>b.add(t,len,x=>{const w=TAU*hz(m)*x;return(Math.sin(w)+.5*Math.sin(2*w)*Math.exp(-x*9)+.33*Math.sin(3*w)*Math.exp(-x*14)+.2*Math.sin(5*w)*Math.exp(-x*22))*v*Math.min(1,x*250)*Math.exp(-x*3.2/len)*Math.min(1,(len-x)*60)},pan)
   const lead=(t,m,len,v,pan=0)=>D.add(t,len,x=>{const w=TAU*hz(m)*x*(1+.0015*Math.sin(x*34));return(Math.sin(w)+.33*Math.sin(3*w)+.14*Math.sin(5*w))*v*Math.min(1,x*120)*Math.exp(-x*2/len)*Math.min(1,(len-x)*50)},pan)
   // overtones keep the bass audible on a phone speaker
@@ -36,7 +37,7 @@ export function studio(dur){const D=synth(dur),P=synth(dur),F=synth(dur),kicks=[
   const lp=(X,f)=>{const w=TAU*f/SR,c=Math.cos(w),al=Math.sin(w)*.7071,a=1+al;let x1=0,x2=0,y1=0,y2=0;const o=new Float32Array(N);for(let i=-SR/2;i<N;i++){const x=X[(i+N)%N],y=((1-c)/2*(x+2*x1+x2)+2*c*y1-(1-al)*y2)/a;x2=x1;x1=x;y2=y1;y1=y;if(i>=0)o[i]=y}return o}
   const wav=()=>{const fl=lp(F.L,5000),fr=lp(F.R,5000),fe=env(fl,fr,.9997),G=new Float32Array(N).fill(1),A=[0,1].map(()=>new Float32Array(N)),Q=new Float32Array(N).fill(1),rows=[]
     for(const k of kicks)for(let i=0;i<.24*SR;i++){const j=(Math.round(k*SR)+i)%N;Q[j]=Math.min(Q[j],lerp(.35,1,i/(.24*SR)))}
-    for(let i=0;i<N;i++){const s=.82/(1+Math.max(0,fe[i]-.32)*1.5),d=1-.3*Math.min(1,fe[i]/.7);const m=[(D.L[i]+P.L[i]*Q[i])*d,(D.R[i]+P.R[i]*Q[i])*d],f=[fl[i]*s,fr[i]*s];A[0][i]=m[0]+f[0];A[1][i]=m[1]+f[1];const r=Math.floor(i/SR);rows[r]??=[0,0];rows[r][0]+=m[0]**2;rows[r][1]+=f[0]**2}
+    for(let i=0;i<N;i++){const s=.82/(1+Math.max(0,fe[i]-.32)*1.5),d=1-duck*Math.min(1,fe[i]/.7);const m=[(D.L[i]+P.L[i]*Q[i])*d,(D.R[i]+P.R[i]*Q[i])*d],f=[fl[i]*s*fx,fr[i]*s*fx];A[0][i]=m[0]+f[0];A[1][i]=m[1]+f[1];const r=Math.floor(i/SR);rows[r]??=[0,0];rows[r][0]+=m[0]**2;rows[r][1]+=f[0]**2}
     // you cannot hear it, so `audio` prints how loud music and effects are in every second
     if(process.argv[2]==='audio')console.log(rows.map((r,i)=>`${i}s music ${(10*Math.log10(r[0]/SR+1e-9)).toFixed(0)} fx ${(10*Math.log10(r[1]/SR+1e-9)).toFixed(0)}`).join('\n'))
     let e=0;for(let i=0;i<N;i++)e+=A[0][i]**2+A[1][i]**2;const gain=.17/Math.sqrt(e/N/2),B=64,nb=Math.ceil(N/B),pk=new Float32Array(nb).fill(1)
