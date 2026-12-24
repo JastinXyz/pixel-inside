@@ -1,5 +1,5 @@
 # pixel-inside
-Open source agent skill (MIT) that makes 9:16 pixel-art explainer videos from code. Used to produce `@unrendered.lab`.
+Open source agent skill (MIT) that makes 9:16 pixel-art explainer videos from code.
 Edge over AI video tools: deterministic, free to render, consistent style.
 
 ## Keep the docs current
@@ -18,11 +18,8 @@ From `skills/pixel-inside/examples/bone`: `node video.mjs still OUT.png t...`, `
 ## Working rules
 - No dependencies: Node standard library and ffmpeg only.
 - Repo content in English. Conventional Commits, no AI attribution, commit or push only when asked.
-- Finished videos, covers and captions live outside the repo in `../unrendered-lab/`.
+- This repo holds only the skill. Videos, topics, view numbers and account decisions stay outside it; bring back only tools and rules that help any video.
 
 ## Status
-- v0.1 built: lib, template, bone example. GitHub repo is private for now.
-- Second video (scooter engine on a dyno) done. It added `lib/sprite.mjs` and the "Outside scenes" rules.
-- Videos three (eardrum), four (shark bite), five (finger in a door), six (knocked-out tooth), seven (step in lava), eight (airsoft BB in the eye), nine (lightning strike), ten (stepping on glass), eleven (hand in liquid nitrogen), twelve (bare hand in space), thirteen (car over a foot), fourteen (arrow through the hand), fifteen (bare hand on asphalt), sixteen (hand in a hydraulic press), seventeen (foot in piranha water), eighteen (hand in hot oil), nineteen (bug in the ear) and twenty (foot in motorcycle spokes) done, all drawn fully in code. Five added `lib/flesh.mjs`, six its `grain` option. Twenty-one (bare knee on a treadmill) is rendered and added `lib/leg.mjs` and `lib/surface.mjs`.
-- Video 22 (bare hand in space, remake of 12) is rendered and waits for the user to review it with sound. It added `lib/hand.mjs`.
-- Video 23 (hammer on a thumb) is rendered and waits for the user to review it with sound. It split `relief` out of `lib/hand.mjs`, so other hand poses can use it.
+- v0.1 plus tools for flesh, hands, legs, surfaces, picture sprites, sound and upload files. GitHub repo is private for now.
+- `lib/surface.mjs` has no test; `relief` and `warp` in `lib/hand.mjs` are only tested through `bakeHand`.

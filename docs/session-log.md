@@ -1,39 +1,21 @@
 # Session log
 
+Changes to the skill only. Notes about single videos live with the videos, outside this repo.
+
 - 2026-12-22: Built v0.1 from the bone video prototype.
-- 2026-12-22: Made the second video (scooter engine failure, in `../unrendered-lab/02-motor-jebol/`). The hand-drawn rider and street looked stiff, so the outside became a dyno room with a bike sprite made from a picture. Added `lib/sprite.mjs`; `synth()` now also returns `add`.
+- 2026-12-22: Added `lib/sprite.mjs` (picture to pixel sprite) and the "Outside scenes" rules; `synth()` now also returns `add`.
 - 2026-12-22: Added `lib/publish.mjs`: upload files for TikTok and Instagram with optional watermark, cover in the first 2 frames for TikTok.
-- 2026-12-22: Phones cropped the sides of the video. Added `SAFE` margins for tag, inset, watermark and labels; re-rendered both videos.
-- 2026-12-22: Third video (cotton swab and eardrum, in `../unrendered-lab/03-eardrum/`). A converted ear photo looked like a photo, so it was redrawn by tracing.
-- 2026-12-22: fourth video (shark bite) built outside the repo, no lib change. Learned: with fast motion at the loop point `check` reports a high seam (23%); compare it with the difference between neighbouring frames before calling it a jump.
-- 2026-12-22: shark bite redrawn after comparing it with the reference video: traced leg, torn layered tissue, healing stages, matching scar. Rules added to references/drawing.md.
+- 2026-12-22: Phones cropped the sides of the video. Added `SAFE` margins for tag, inset, watermark and labels.
 - 2026-12-22: Added caption rules for search to SKILL.md.
-- 2026-12-22: fifth video (finger in a door, side cut of a fingertip). Added `lib/flesh.mjs` for traced skin shapes.
-- 2026-12-22: sixth video (knocked-out tooth, side cut of tooth, socket and lip). `bakeFlesh` got a `grain` option (0 = clean tone planes for faces).
-- 2026-12-22: added rules for impacts (any body part or object), faces and friendly covers. Redrew the covers of videos four, five and six.
-- 2026-12-23: seventh video (leg breaks through a lava crust; burn front, dead layer shaved off, meshed skin graft).
-- 2026-12-23: eighth video (airsoft BB in the eye; side cut of the eyeball bent by one displacement function, torn iris, blood that settles and drains, iris sewn back).
-- 2026-12-23: ninth video (lightning strike; the camera follows the current down the arm to a four-chamber heart that stops, quivers, is pumped, shocked and beats again; fern mark that fades).
-- 2026-12-23: tenth video (heel on a broken glass; the tip snaps off and stays in, gets walled in, shows on an x-ray, is pulled out with tweezers; tissue fills from the deep end).
-- 2026-12-23: eleventh video (hand in liquid nitrogen; fingertip where ice, thaw, blister and the dead black shell are all fronts in the distance to the skin; the shell cracks into plates and falls off).
-- 2026-12-23: `video` mode now deletes its temp folder after every render, also when a part fails. Old renders had left 1.7 GB behind.
-- 2026-12-23: twelfth video (bare hand in space) built. New here: moving sunlight from per-pixel normals, bubbles that push the tissue aside by warping a reference picture, and a pixel portal instead of a cut. All of it lives in the video folder, not in `lib/` yet.
-- 2026-12-23: thirteenth video (car over a foot) built. Bones are rigid pieces placed on a tissue picture that is squeezed between a moving top line and the sole. Lesson: bones must be paler than fat and drawn above loose blood cells, or the breaks cannot be read.
-- 2026-12-23: fourteenth video (arrow through the hand) built. First outside scene seen through the viewer's own eyes: the threat flies at the camera and stops in front of it. Request behind it: the place itself should feel dangerous, as in the lava video.
-- 2026-12-23: video 14 revised after review: gloomy sunset became a bright midday, and the status inset now reuses the detailed outside hand at 2 px per pixel (`inset(src,q,k)` takes a pixel size, default 5).
-- 2026-12-23: video 14 revised again: the outside hit did not feel real. Added `stab` and `bloodRun` to `lib/flesh.mjs` and the rules in "The hit seen from outside" (user asked to apply this to all future videos).
-- 2026-12-23: video 14, inside reworked on request (blurred real places behind the cut, light and shadow, stretching fibres, tunnel wall, richer healing). Rules in "Depth inside the body".
-- 2026-12-23: fifteenth video (bare hand dragged over asphalt) built. The inside starts upside down with the road below and turns when the hand turns. `check` now judges the loop seam against a normal step, because a rushing road changes over 35% of the pixels in every frame.
-- 2026-12-23: sixteenth video (hand in a hydraulic press) built, no lib change. Views so far point to slow, step-by-step destruction by an obvious danger (lava 471k, foot 60k, nitrogen 46k), so the press creeps and drops one step with every bone. Learned: keep the pressing object narrower than the body part, so whatever bursts out has free space to be seen.
-- 2026-12-23: seventeenth video (foot in piranha water) built. One shared list of bites (place, size, direction) drives the outside view, the section and the status inset, so the damage matches everywhere. The section stores the time each pixel is eaten, and the same mask is later filled by the living flap.
-- 2026-12-23: audio of videos 16 and 17 redone after feedback (piercing effects, music inaudible). Added `lib/beat.mjs` (separate buses, softer highs, levelled to about -14 LUFS, effects on the beat) and the `audio` mode.
-- 2026-12-24: video eighteen (hand in hot oil) made with the existing `lib/`, no skill change.
-- 2026-12-24: video nineteen (cockroach in the ear) made with the existing `lib/`, no skill change.
-- 2026-12-24: video twenty (foot in motorcycle spokes) made. Its first outside scene was redrawn after feedback (scale, pose, bent knee, hand); the rules are now in `drawing.md`, "People in the scene".
-- 2026-12-24: video twenty-one (bare knee on a treadmill) started: outside scene drawn, preview waits for the user. Planned inside: full-thickness friction burn, dead skin removed, meshed skin graft grows in.
-- 2026-12-24: added `lib/leg.mjs` (leg and shoe in real proportions, any pose) with a test, after the user found the first leg of video 21 wrong: pointed knee, thin calf, odd shoe. Rules in `drawing.md`, "Hands and limbs".
-- 2026-12-24: added `lib/surface.mjs` (cloth folds, shadows, metal beams, pipes) while redrawing clothes, treadmill and gym of video 21. User approved the leg from `lib/leg.mjs`. Rules in `drawing.md`, "Clothes and machines".
-- 2026-12-24: video 21 inside (friction burn, dead skin shaved, meshed graft) and sound built; `check` passes. Not rendered: preview waits for the user.
-- 2026-12-24: video 21 rendered with cover, caption and upload files; waits for the user to review it with sound.
-- 2026-12-24: twenty-second video (bare hand in space, remake of the twelfth) rendered. New `lib/hand.mjs` with a test: hand in real proportions, bare, swollen or gloved. The inside is now a fingertip cut lengthwise.
-- 2026-12-24: twenty-third video (hammer on a thumb) rendered. `lib/hand.mjs` now exports `relief` (any body part from outlines) and `drawRelief` takes a `warp`; old hand drawings are pixel-identical.
+- 2026-12-22: Added `lib/flesh.mjs` for traced skin shapes, then its `grain` option (0 = clean tone planes for faces).
+- 2026-12-22: Added rules for traced limbs, torn tissue, impacts, faces and friendly covers.
+- 2026-12-23: `video` mode now deletes its temp folder after every render, also when a part fails.
+- 2026-12-23: Added `stab` and `bloodRun` to `lib/flesh.mjs` and the rules "The hit seen from outside" and "Depth inside the body".
+- 2026-12-23: `inset(src,q,k)` takes a pixel size, default 5.
+- 2026-12-23: `check` judges the loop seam against a normal step, because fast motion changes many pixels in every frame.
+- 2026-12-23: Added `lib/beat.mjs` (separate buses, softer highs, about -14 LUFS, effects on the beat) and the `audio` mode.
+- 2026-12-24: Added the rules "People in the scene".
+- 2026-12-24: Added `lib/leg.mjs` (leg and shoe in real proportions, any pose) with a test, and `lib/surface.mjs` (cloth folds, shadows, metal beams, pipes).
+- 2026-12-24: Added `lib/hand.mjs` with a test: hand in real proportions, bare, swollen or gloved.
+- 2026-12-24: `lib/hand.mjs` exports `relief` (any body part from outlines) and `drawRelief` takes a `warp`.
+- 2026-12-24: Moved notes about single videos out of this repo.
