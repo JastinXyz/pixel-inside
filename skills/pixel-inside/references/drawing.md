@@ -17,7 +17,7 @@ On `bakeFlesh`: overlapping outlines (hand and fingers) merge into one shape. Fo
 - Outside is bright (sky, teal, warm skin). Inside is saturated on dark. Put pale things against dark red.
 - Growth and decay: compare a per-pixel order (noise + distance) with a 0..1 progress value.
 - Keep the pixels visible: draw outside scenes about 320 wide and show them at camera scale 1 (one drawn pixel is 5 screen pixels), and do not go below about .86 inside. Finer pixels with more detail read as a smooth cartoon, not pixel art. Blurred backgrounds have the same effect outside.
-- For a strong mood use one glowing colour and keep the rest dark. The main body part fills the frame.
+- Take the colours from the real place: space is black with a blue planet, a kitchen is not a sunset. Use one warm glow on dark only where the topic has it (lava, fire, evening). The main body part fills the frame and stands out from the background, so dim clouds, foam or walls that share its colour.
 - Swarms: position is a formula of `i` and `t`, with `hash(i, n)` for variety.
 
 ## Layout (1080x1920)
