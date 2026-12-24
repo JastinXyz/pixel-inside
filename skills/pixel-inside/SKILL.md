@@ -15,7 +15,7 @@ Everything on screen is drawn by code (plus an optional reference picture turned
 4. **Ask for a reference picture** if the outside needs an object people know by heart (motorbike, car, shoe). See "Outside scenes" in `references/drawing.md`.
 5. **Draw in this order:** hook, inside, transitions, audio. Read `references/drawing.md`.
 6. **Look at stills constantly.** `node video.mjs still out.png 0.5 3 7 12` takes a second or two. Open the image and judge it. Never judge from code.
-7. **Check, then render.** `node video.mjs check` (blank frames, loop seam), then `node video.mjs video out.mp4` (about 30 s for a 32 s video on 8 cores).
+7. **Check, then render.** First show the user a preview image (key stills plus a close crop of what changed) and wait for their OK, also after every later drawing change. Then `node video.mjs check` (blank frames, loop seam), then `node video.mjs video out.mp4` (about 30 s for a 32 s video on 8 cores).
 8. **Make the upload files.** Ask the user once if they want a watermark and which handle (optional, skip if they say no). Then `node lib/publish.mjs video.mp4 cover.png [handle]` writes:
    - `video-tiktok.mp4`: TikTok and Instagram logos plus the handle. The cover replaces the first 2 frames, because TikTok only takes a cover from the video itself. Length, sound and loop stay the same.
    - `video-instagram.mp4`: only the Instagram logo plus the handle. The cover is uploaded separately.

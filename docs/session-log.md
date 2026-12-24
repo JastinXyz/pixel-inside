@@ -27,3 +27,6 @@
 - 2026-12-23: sixteenth video (hand in a hydraulic press) built, no lib change. Views so far point to slow, step-by-step destruction by an obvious danger (lava 471k, foot 60k, nitrogen 46k), so the press creeps and drops one step with every bone. Learned: keep the pressing object narrower than the body part, so whatever bursts out has free space to be seen.
 - 2026-12-23: seventeenth video (foot in piranha water) built. One shared list of bites (place, size, direction) drives the outside view, the section and the status inset, so the damage matches everywhere. The section stores the time each pixel is eaten, and the same mask is later filled by the living flap.
 - 2026-12-23: audio of videos 16 and 17 redone after feedback (piercing effects, music inaudible). Added `lib/beat.mjs` (separate buses, softer highs, levelled to about -14 LUFS, effects on the beat) and the `audio` mode.
+- 2026-12-24: video eighteen (hand in hot oil) made with the existing `lib/`, no skill change.
+- 2026-12-24: video nineteen (cockroach in the ear) made with the existing `lib/`, no skill change.
+- 2026-12-24: video twenty (foot in motorcycle spokes) made. Its first outside scene was redrawn after feedback (scale, pose, bent knee, hand); the rules are now in `drawing.md`, "People in the scene".

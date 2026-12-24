@@ -22,7 +22,7 @@
 
 ## Outside scenes
 
-- Keep them small: one object in one plain room (test bench, workshop, table), or a close-up. No streets, no full bodies.
+- Keep them small: one object in one plain room (test bench, workshop, table), or a close-up. No full bodies, unless the situation cannot be read without them (see "People in the scene").
 - Objects people know by heart come from a picture. Ask the user for one they own or generated: straight side view, whole object in frame, plain background, even light, at least 1500 px wide, no logos.
 - If a shape is hard to draw and looks wrong after one retry, stop redrawing. Give the user a copy-paste image prompt, say why, and ask for the file path. Template:
 
@@ -53,6 +53,20 @@ These fail most often, so draw them large and look at them.
 - Check the pose first: what does the body rest on, which way do knee and foot point, what is in front of what?
 - Hand: a wide palm first, fingers side by side from an arc of knuckles, different lengths, thumb from the side near the wrist, then nails and joint creases. Fingers fanning out of one point look like a spider.
 - A break: shift the lower part sideways. A plain bend reads as a joint.
+
+## People in the scene
+
+For a situation that needs people (riding pillion, sitting on a bench). Crop above the shoulders: no heads.
+
+- Pick one scale in pixels per meter and size everything with it. Adult: foot 0.27 m, shin 0.43, thigh 0.45, hand 0.19; motorcycle wheel 0.64, seat 0.78 high. A foot that is too big for the wheel makes the whole scene look wrong.
+- Place the contact points first (seat, footrest, grip), then find the knee and elbow between them from the bone lengths. Limbs that just hang down read as someone standing next to the object.
+- The first frame must show who is where and doing what. Zoom in only at the hit.
+- Bent limb: ONE outline from hip to cuff, so no line crosses the joint. Never lay a shin on top of a thigh: that reads as two sausages. The knee is a blunt corner, the back of the knee a sharp one.
+- Sitting: back, buttock and thigh are one flowing line. The buttock bulges back past the lower back and lies flat on the seat. The top's hem lies over the hip; a thigh that starts as a round end in front of the torso reads as a sausage.
+- Clothes: creases start at the inside of the bend and fan out 2 or 3 ways, thick at the pinch and thin at the end, with a lit edge below. A side seam that runs through the bend shows the form better than more folds. Keep the noise of `bakeFlesh` at 0.05 or less, or plain cloth gets camouflage spots.
+- If the limb moves, build the outline from the joint positions and bake it again for each rounded position. Do not rotate a stiff piece over a fixed one.
+- Small hands (under about 80 px) look broken even when every finger is there. Pick a pose people really use that keeps the hand out of sight: arms round the waist, with the sleeve turning round the far edge of the belly, no cuff at the end (a cuff there looks like a stump). Do not invent a pose to hide it, such as a hand in someone else's pocket. If the hand must be seen, make it large and follow "Hands and limbs".
+- Check knees, hands and feet in a crop at 3x before the full render. At full size these mistakes are easy to miss.
 
 ## Wounds
 
