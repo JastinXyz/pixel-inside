@@ -4,7 +4,7 @@
 `lib/kit.mjs`: `blit keys shake wipe burst brackets glitch rewindFx timeTag callouts inset synth main`. `synth()` also returns `add(t, len, fn)` for custom sounds such as an engine.
 `lib/sprite.mjs`: `makeSprite drawSprite`, picture to pixel sprite.
 `lib/flesh.mjs`: `stab` and `bloodRun` (see "The hit seen from outside"), and `bakeFlesh(w, h, outlines)`, lit skin from traced outlines. `lib/leg.mjs`: `drawLeg drawShoe kneeOf`, a bare leg and a running shoe from the side in real proportions, for any pose (see "Hands and limbs").
-`lib/hand.mjs`: `bakeHand drawRelief`, the back of a large hand, bare, swollen or in a space glove.
+`lib/hand.mjs`: `bakeHand drawRelief`, the back of a large hand, bare, swollen or in a space glove, and `relief` for any other pose or body part.
 
 `lib/surface.mjs`: `shade fold` for cloth, `beam pipe` for metal and grips (see "Clothes and machines").
 
@@ -62,6 +62,10 @@ These fail most often, so draw them large and look at them.
 - Other limb seen whole (foot, arm): trace ONE outline of 30 or more points that includes the joints: knee, calf bulge, narrow ankle, heel, arch. Light it from a blurred copy of the shape in 5 or 6 hard steps without dither, then draw kneecap, tendon, muscle edge, ankle bone, toes and nails on top. A tube with a width per point reads as a sausage; keep that for a limb that is mostly hidden.
 - Check the pose first: what does the body rest on, which way do knee and foot point, what is in front of what?
 - Back of a hand, large and fingers up: use `bakeHand(s, {swell, curl, glove})` and `drawRelief`, s = pixels per millimeter. It is a left hand seen from the back; other views still have to be drawn.
+- Hand in another pose: trace each part as its own outline (thumb, index finger, rest of the hand), give each a `relief`, add knuckles, creases and nails, then draw them from back to front. An object goes between the parts. `warp` in `drawRelief` squashes a finished part.
+- A thumb must read as a thumb at once: clearly thicker than the fingers, a wide nail, one joint, a clear V-shaped gap between it and the index finger (dark curled fingers may fill it), and at least one more finger in view. A thumb of finger width lying along the index finger reads as a little finger.
+- What makes a hand creepy: fingers that bend in an even arch like a hose, fingers too long, a big empty hole inside the grip, veins and deep creases drawn as lines. Bones run about 45 : 26 : 20 from knuckle to tip with a corner at each joint, idle fingers curl up behind the grip and fill it with dark skin, creases stay short and faint, and the tip touches what it holds.
+- Accident with a tool: show it working once (hammer hits the nail), then the miss. Without that the viewer does not know what went wrong.
 - Hand in another view: a wide palm first, fingers side by side from an arc of knuckles, different lengths, thumb from the side near the wrist, then nails and joint creases. Fingers fanning out of one point look like a spider.
 - A break: shift the lower part sideways. A plain bend reads as a joint.
 

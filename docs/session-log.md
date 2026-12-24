@@ -36,3 +36,4 @@
 - 2026-12-24: video 21 inside (friction burn, dead skin shaved, meshed graft) and sound built; `check` passes. Not rendered: preview waits for the user.
 - 2026-12-24: video 21 rendered with cover, caption and upload files; waits for the user to review it with sound.
 - 2026-12-24: twenty-second video (bare hand in space, remake of the twelfth) rendered. New `lib/hand.mjs` with a test: hand in real proportions, bare, swollen or gloved. The inside is now a fingertip cut lengthwise.
+- 2026-12-24: twenty-third video (hammer on a thumb) rendered. `lib/hand.mjs` now exports `relief` (any body part from outlines) and `drawRelief` takes a `warp`; old hand drawings are pixel-identical.
