@@ -16,6 +16,8 @@ On `bakeFlesh`: overlapping outlines (hand and fingers) merge into one shape. Fo
 - Tissue: `cells()` bakes Voronoi cells once. Bake static texture at startup, animate by sampling it with an offset.
 - Outside is bright (sky, teal, warm skin). Inside is saturated on dark. Put pale things against dark red.
 - Growth and decay: compare a per-pixel order (noise + distance) with a 0..1 progress value.
+- Keep the pixels visible: draw outside scenes about 320 wide and show them at camera scale 1 (one drawn pixel is 5 screen pixels), and do not go below about .86 inside. Finer pixels with more detail read as a smooth cartoon, not pixel art. Blurred backgrounds have the same effect outside.
+- For a strong mood use one glowing colour and keep the rest dark. The main body part fills the frame.
 - Swarms: position is a formula of `i` and `t`, with `hash(i, n)` for variety.
 
 ## Layout (1080x1920)
@@ -28,6 +30,7 @@ On `bakeFlesh`: overlapping outlines (hand and fingers) merge into one shape. Fo
 ## Outside scenes
 
 - Keep them small: one object in one plain room (test bench, workshop, table), or a close-up. No full bodies, unless the situation cannot be read without them (see "People in the scene").
+- Stage a believable accident. Ask "how would this really happen?" before drawing: a normal moment, one clear cause, and a person who does not see it coming. Nobody holds a foot or hand out towards the danger, so the body often faces away from it.
 - Objects people know by heart come from a picture. Ask the user for one they own or generated: straight side view, whole object in frame, plain background, even light, at least 1500 px wide, no logos.
 - If a shape is hard to draw and looks wrong after one retry, stop redrawing. Give the user a copy-paste image prompt, say why, and ask for the file path. Template:
 
@@ -57,6 +60,7 @@ These fail most often, so draw them large and look at them.
 - Bare leg from the side: use `drawLeg(o, hip, ankle, s)` and `drawShoe(o, ankle, turn, s)`, s = pixels per meter. Give hip and ankle, the knee is computed. Do not trace a new leg. Extend the tables in `lib/leg.mjs` if a pose looks wrong, so the next video gets the fix too.
 - What makes a leg look real: the knee is a round end about 13 cm deep with a low kneecap, never a corner. The calf is the widest part below the knee (about 16 cm on a runner), it bulges only at the back, a third of the way down, and the shin stays nearly straight. The ankle is about half as wide as the calf.
 - Shoe: about 30 cm long, a third of the foot length lies behind the front of the ankle. The sock comes out of the collar and follows the leg, the foam sole is a separate thick shape with a lifted toe. Not a slipper stuck on a round ankle.
+- A low boot or shoe looks stuck on when its opening is narrower than the ankle or keeps the angle of the sole. Make the opening as wide as the ankle, turn it with the shin, let the sole follow the foot, and check it enlarged in every pose.
 - Draw the bare leg alone in 4 or 5 poses (straight, slightly bent, 90 degrees, kneeling) and judge that before adding clothes and wounds: they hide mistakes from you, not from the viewer.
 - Shorts end at mid-thigh, so the thigh and the calf can both be seen.
 - Other limb seen whole (foot, arm): trace ONE outline of 30 or more points that includes the joints: knee, calf bulge, narrow ankle, heel, arch. Light it from a blurred copy of the shape in 5 or 6 hard steps without dither, then draw kneecap, tendon, muscle edge, ankle bone, toes and nails on top. A tube with a width per point reads as a sausage; keep that for a limb that is mostly hidden.
@@ -137,6 +141,7 @@ The first two seconds decide whether the viewer winces. A dark ellipse with red 
 - Flying blood is many small drops with short tails, plus a few larger ones: some at the split, most when it breaks free. Spatter on the skin points away from the hole.
 - The whole body part answers: fingers curl and spread, the hand is pushed, jerks, then trembles.
 - Zoom in on the contact while the skin holds, pull back when it breaks free, and let the move into the body start at the hole itself.
+- Several hits in a row (blades, teeth) each need their own press, split and release, about 0.3 s apart. Three cuts within 0.3 s do not hurt to look at. Soft tissue bends under the object, bone stops it, the object touches the dent exactly, and the last hit gets stuck before the body part is torn free.
 - Blunt, hot or cold damage has no hole, but the same order holds: contact, the skin resists, it gives way, the body part reacts.
 
 ## Faces

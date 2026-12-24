@@ -19,3 +19,4 @@ Changes to the skill only. Notes about single videos live with the videos, outsi
 - 2026-12-24: Added `lib/hand.mjs` with a test: hand in real proportions, bare, swollen or gloved.
 - 2026-12-24: `lib/hand.mjs` exports `relief` (any body part from outlines) and `drawRelief` takes a `warp`.
 - 2026-12-24: Moved notes about single videos out of this repo.
+- 2026-12-24: `studio` in `lib/beat.mjs` takes `fx` and `duck` to keep music above the effects; default sound unchanged. New drawing rules: visible pixels, believable accidents, boot openings, several hits in a row.
