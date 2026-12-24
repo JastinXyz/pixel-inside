@@ -30,3 +30,9 @@
 - 2026-12-24: video eighteen (hand in hot oil) made with the existing `lib/`, no skill change.
 - 2026-12-24: video nineteen (cockroach in the ear) made with the existing `lib/`, no skill change.
 - 2026-12-24: video twenty (foot in motorcycle spokes) made. Its first outside scene was redrawn after feedback (scale, pose, bent knee, hand); the rules are now in `drawing.md`, "People in the scene".
+- 2026-12-24: video twenty-one (bare knee on a treadmill) started: outside scene drawn, preview waits for the user. Planned inside: full-thickness friction burn, dead skin removed, meshed skin graft grows in.
+- 2026-12-24: added `lib/leg.mjs` (leg and shoe in real proportions, any pose) with a test, after the user found the first leg of video 21 wrong: pointed knee, thin calf, odd shoe. Rules in `drawing.md`, "Hands and limbs".
+- 2026-12-24: added `lib/surface.mjs` (cloth folds, shadows, metal beams, pipes) while redrawing clothes, treadmill and gym of video 21. User approved the leg from `lib/leg.mjs`. Rules in `drawing.md`, "Clothes and machines".
+- 2026-12-24: video 21 inside (friction burn, dead skin shaved, meshed graft) and sound built; `check` passes. Not rendered: preview waits for the user.
+- 2026-12-24: video 21 rendered with cover, caption and upload files; waits for the user to review it with sound.
+- 2026-12-24: twenty-second video (bare hand in space, remake of the twelfth) rendered. New `lib/hand.mjs` with a test: hand in real proportions, bare, swollen or gloved. The inside is now a fingertip cut lengthwise.

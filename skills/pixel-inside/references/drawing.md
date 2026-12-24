@@ -3,7 +3,12 @@
 `lib/engine.mjs`: `Buf` with `px bl rect poly line stroke disc ell ring ball cap spr`, plus `spline cells ramp noise hash ss lerp mix text`.
 `lib/kit.mjs`: `blit keys shake wipe burst brackets glitch rewindFx timeTag callouts inset synth main`. `synth()` also returns `add(t, len, fn)` for custom sounds such as an engine.
 `lib/sprite.mjs`: `makeSprite drawSprite`, picture to pixel sprite.
-`lib/flesh.mjs`: `stab` and `bloodRun` (see "The hit seen from outside"), and `bakeFlesh(w, h, outlines)`, lit skin from traced outlines. Overlapping outlines (hand and fingers) merge into one shape. For a face, pass `grain` 0 (last argument) and draw the light and shadow planes yourself: the default grain looks like dirt on a large area.
+`lib/flesh.mjs`: `stab` and `bloodRun` (see "The hit seen from outside"), and `bakeFlesh(w, h, outlines)`, lit skin from traced outlines. `lib/leg.mjs`: `drawLeg drawShoe kneeOf`, a bare leg and a running shoe from the side in real proportions, for any pose (see "Hands and limbs").
+`lib/hand.mjs`: `bakeHand drawRelief`, the back of a large hand, bare, swollen or in a space glove.
+
+`lib/surface.mjs`: `shade fold` for cloth, `beam pipe` for metal and grips (see "Clothes and machines").
+
+On `bakeFlesh`: overlapping outlines (hand and fingers) merge into one shape. For a face, pass `grain` 0 (last argument) and draw the light and shadow planes yourself: the default grain looks like dirt on a large area.
 
 ## Look
 
@@ -49,9 +54,15 @@ writeFileSync('ref.json', JSON.stringify(m))   // later: drawSprite(buf, m, x, y
 
 These fail most often, so draw them large and look at them.
 
-- Limb seen whole (leg, foot, arm): trace ONE outline of 30 or more points that includes the joints: knee, calf bulge, narrow ankle, heel, arch. Light it from a blurred copy of the shape in 5 or 6 hard steps without dither, then draw kneecap, tendon, muscle edge, ankle bone, toes and nails on top. A tube with a width per point reads as a sausage; keep that for a limb that is mostly hidden.
+- Bare leg from the side: use `drawLeg(o, hip, ankle, s)` and `drawShoe(o, ankle, turn, s)`, s = pixels per meter. Give hip and ankle, the knee is computed. Do not trace a new leg. Extend the tables in `lib/leg.mjs` if a pose looks wrong, so the next video gets the fix too.
+- What makes a leg look real: the knee is a round end about 13 cm deep with a low kneecap, never a corner. The calf is the widest part below the knee (about 16 cm on a runner), it bulges only at the back, a third of the way down, and the shin stays nearly straight. The ankle is about half as wide as the calf.
+- Shoe: about 30 cm long, a third of the foot length lies behind the front of the ankle. The sock comes out of the collar and follows the leg, the foam sole is a separate thick shape with a lifted toe. Not a slipper stuck on a round ankle.
+- Draw the bare leg alone in 4 or 5 poses (straight, slightly bent, 90 degrees, kneeling) and judge that before adding clothes and wounds: they hide mistakes from you, not from the viewer.
+- Shorts end at mid-thigh, so the thigh and the calf can both be seen.
+- Other limb seen whole (foot, arm): trace ONE outline of 30 or more points that includes the joints: knee, calf bulge, narrow ankle, heel, arch. Light it from a blurred copy of the shape in 5 or 6 hard steps without dither, then draw kneecap, tendon, muscle edge, ankle bone, toes and nails on top. A tube with a width per point reads as a sausage; keep that for a limb that is mostly hidden.
 - Check the pose first: what does the body rest on, which way do knee and foot point, what is in front of what?
-- Hand: a wide palm first, fingers side by side from an arc of knuckles, different lengths, thumb from the side near the wrist, then nails and joint creases. Fingers fanning out of one point look like a spider.
+- Back of a hand, large and fingers up: use `bakeHand(s, {swell, curl, glove})` and `drawRelief`, s = pixels per millimeter. It is a left hand seen from the back; other views still have to be drawn.
+- Hand in another view: a wide palm first, fingers side by side from an arc of knuckles, different lengths, thumb from the side near the wrist, then nails and joint creases. Fingers fanning out of one point look like a spider.
 - A break: shift the lower part sideways. A plain bend reads as a joint.
 
 ## People in the scene
@@ -61,12 +72,22 @@ For a situation that needs people (riding pillion, sitting on a bench). Crop abo
 - Pick one scale in pixels per meter and size everything with it. Adult: foot 0.27 m, shin 0.43, thigh 0.45, hand 0.19; motorcycle wheel 0.64, seat 0.78 high. A foot that is too big for the wheel makes the whole scene look wrong.
 - Place the contact points first (seat, footrest, grip), then find the knee and elbow between them from the bone lengths. Limbs that just hang down read as someone standing next to the object.
 - The first frame must show who is where and doing what. Zoom in only at the hit.
-- Bent limb: ONE outline from hip to cuff, so no line crosses the joint. Never lay a shin on top of a thigh: that reads as two sausages. The knee is a blunt corner, the back of the knee a sharp one.
+- Bent clothed limb: ONE outline from hip to cuff, so no line crosses the joint. Never lay a shin on top of a thigh: that reads as two sausages. The knee is a blunt corner, the back of the knee a sharp one.
 - Sitting: back, buttock and thigh are one flowing line. The buttock bulges back past the lower back and lies flat on the seat. The top's hem lies over the hip; a thigh that starts as a round end in front of the torso reads as a sausage.
 - Clothes: creases start at the inside of the bend and fan out 2 or 3 ways, thick at the pinch and thin at the end, with a lit edge below. A side seam that runs through the bend shows the form better than more folds. Keep the noise of `bakeFlesh` at 0.05 or less, or plain cloth gets camouflage spots.
 - If the limb moves, build the outline from the joint positions and bake it again for each rounded position. Do not rotate a stiff piece over a fixed one.
 - Small hands (under about 80 px) look broken even when every finger is there. Pick a pose people really use that keeps the hand out of sight: arms round the waist, with the sleeve turning round the far edge of the belly, no cuff at the end (a cuff there looks like a stump). Do not invent a pose to hide it, such as a hand in someone else's pocket. If the hand must be seen, make it large and follow "Hands and limbs".
 - Check knees, hands and feet in a crop at 3x before the full render. At full size these mistakes are easy to miss.
+
+## Clothes and machines
+
+- Folds are shapes, not lines. `fold(o, path, width, tones)` steps along the ramp of the cloth: dark core, soft side, lit ridge. Start each fold where the cloth is pinched (hip crease, waist, under the arm). A dotted or thin single line reads as a scratch.
+- Bent parts get more and wider folds, stretched parts almost none. Tie the width to the bend.
+- Clothes stand off the body: the hem is wider than the limb and throws a shadow on the skin (`shade` with -1 or -2 below the hem). The shirt throws one on the shorts.
+- Two or three things that a real garment has are enough: doubled hem with stitches, side panel with piping, a slit, mesh, sweat down the spine.
+- Machines are built from parts with a job: feet, frame, profile, cover with seam and vents, screws, bracket, grip, warning colour. Give metal separate faces with `beam` instead of one soft blob, and let every post end in a boot or bracket.
+- Use the parts that say what the machine is and keep them in frame (treadmill: belt with seam, foot rail with grip, motor cover, grip bar, red safety key).
+- Background: the same kind of machine again, a window with a time of day, one row of coloured props. Blur it slightly, keep the floor in front sharp. Its colours must differ from skin and clothes at the edge of the body.
 
 ## Wounds
 
@@ -82,6 +103,7 @@ The inside has to look as alive as the outside. Check these before calling it do
 - Light comes from the open side: brighter near the surface, darker with depth and towards the sides. The object throws a shadow on the tissue next to it. Wet spots glint near the wound.
 - Round the muscle bundles: light in the middle, dark between them.
 - Tissue resists. Layers are dragged along with the tip, fibres stretch over it and snap one by one, fat bursts into drops, bone throws splinters, and a short ripple runs out from every hit.
+- Swelling: stretch the fat, but draw vessels and nerves on top at their own width. Baked into the stretched tissue they turn into wide bands.
 - An open hole is a tunnel, not a black gap: show its back wall with the same layers, curved and darker, light falling in, dust, clots, and torn fibres hanging from both sides.
 - Hanging fibres need random side, length, angle and gaps. Mirrored pairs look like a fish bone.
 - Healing in order: clots and a fibrin net, immune cells, builder cells pulling threads, new vessels sprouting from the healthy side (around bone and tendon, never across them), then woven tissue that fades into normal tissue. Uneven lines; a regular zigzag looks like knitting.
