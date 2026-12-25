@@ -53,10 +53,21 @@ writeFileSync('ref.json', JSON.stringify(m))   // later: drawSprite(buf, m, x, y
 - `seeds` clears backdrop trapped inside the object. `keep` returning false cuts out parts that move (wheel spokes, fans), so code can draw them behind the sprite. Source x, y times `m.k` gives sprite position.
 - Leave 200 px or more of width for the object, and give the wall a middle tone so dark parts stay readable.
 
+- Start in motion and with depth. A still, flat side view as the first picture looks like a diagram. Showing the ride or the fall from the person's own eyes, with things that rush past in perspective, tells the place and the danger at once.
+- Name the place in the first frame when it could be mistaken: a sign plus the real equipment and surroundings.
+- A hard object seen at an angle is a solid: give it real sizes, use the camera of the scene, and find each pixel with a ray (or project the corners). Never skew a side-view drawing and add a fake edge: the wrong side shows and the far end does not get smaller. Check which faces the viewer can see (from below: the underside, not the top).
+- Two views of one scene are joined by one fast turn, smeared sideways for about 0.2 s. For a zoom, use one unbroken push.
+- Long zoom on one scene: describe the scene in real units (cm) and draw every frame again at the size it is shown, instead of enlarging a finished picture. Pixels keep their size, and new detail appears as the camera gets closer.
+- Seen from above, give each layer its own height (floor, table, body) and scale it by its distance to the camera. The zoom then has real depth.
+- The closing view before the loop gets the same care as the opening: about 1.5 s, something in it moves or acts, and no label covers the body part.
+
 ## Hands and limbs
 
 These fail most often, so draw them large and look at them.
 
+- Large skin seen close up (finger, calf, sole): write one function that gives the height of the skin at (across, along) in real units, with nail, folds and creases as small bumps and dents. Take the light from the slope between neighbouring pixels. Use the same function for every finger in the picture, so they match.
+- Blend left and right halves and every zone of that function softly. A hard switch shows up as a dark line or a square patch of colour.
+- A lump under the skin (cramp, swelling) is one mound with a soft edge, a little off centre, with a groove on one side. A sharp edge looks like a ball stuck on the skin, two equal mounds look like a cleft.
 - Bare leg from the side: use `drawLeg(o, hip, ankle, s)` and `drawShoe(o, ankle, turn, s)`, s = pixels per meter. Give hip and ankle, the knee is computed. Do not trace a new leg. Extend the tables in `lib/leg.mjs` if a pose looks wrong, so the next video gets the fix too.
 - What makes a leg look real: the knee is a round end about 13 cm deep with a low kneecap, never a corner. The calf is the widest part below the knee (about 16 cm on a runner), it bulges only at the back, a third of the way down, and the shin stays nearly straight. The ankle is about half as wide as the calf.
 - Shoe: about 30 cm long, a third of the foot length lies behind the front of the ankle. The sock comes out of the collar and follows the leg, the foam sole is a separate thick shape with a lifted toe. Not a slipper stuck on a round ankle.
@@ -116,6 +127,11 @@ The inside has to look as alive as the outside. Check these before calling it do
 - Hanging fibres need random side, length, angle and gaps. Mirrored pairs look like a fish bone.
 - Healing in order: clots and a fibrin net, immune cells, builder cells pulling threads, new vessels sprouting from the healthy side (around bone and tendon, never across them), then woven tissue that fades into normal tissue. Uneven lines; a regular zigzag looks like knitting.
 
+- Give the inside its own time: about 25 s for a deep injury, however long the opening is. Fill it with new events, not slower ones, and give each label about a second.
+- Start inside with a short tour of the healthy layers: dim everything except the layer that is named. After that the viewer understands what gets destroyed.
+- Follow the body's answer step by step, each with its own drawing: nerves fire, vessels bleed, squeeze shut, platelets plug the ends, a fibrin net forms, white cells eat germs.
+- Do not let a wound close by itself when the source says it needs surgery. Show the treatment (rinse, cover, graft, stitches).
+
 ## Impacts
 For anything that gets hit, squeezed, bitten or dropped: a face, hand, leg, or an object.
 - Never cut straight from "about to hit" to "damaged". Use four beats: the threat arrives, contact is held in slow motion (about 0.7 s), the damage happens during that hold, then the part swings back and settles.
@@ -141,6 +157,9 @@ The first two seconds decide whether the viewer winces. A dark ellipse with red 
 - Flying blood is many small drops with short tails, plus a few larger ones: some at the split, most when it breaks free. Spatter on the skin points away from the hole.
 - The whole body part answers: fingers curl and spread, the hand is pushed, jerks, then trembles.
 - Zoom in on the contact while the skin holds, pull back when it breaks free, and let the move into the body start at the hole itself.
+- Damage has to explain itself in one still, without the frames before it. Torn skin starts on the body part with the same tones and no outline between them, wrinkles in the direction of the pull, tears off with raw flesh left behind, and the last fibres snap one by one. Loose lumps next to the object read as food.
+- The wound, its blood and its fibres move with the body part in every frame, also when the part is squashed or pulled away.
+- Show heat with smoke, redness and boiling cells, not with a transparent coloured oval.
 - Several hits in a row (blades, teeth) each need their own press, split and release, about 0.3 s apart. Three cuts within 0.3 s do not hurt to look at. Soft tissue bends under the object, bone stops it, the object touches the dent exactly, and the last hit gets stuck before the body part is torn free.
 - Blunt, hot or cold damage has no hole, but the same order holds: contact, the skin resists, it gives way, the body part reacts.
 

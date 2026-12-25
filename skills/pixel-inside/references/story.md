@@ -8,6 +8,13 @@
 
 A calm action (sipping coffee) can be well drawn and still flop: there is no reason to stop scrolling.
 
+Before proposing a topic, check two more things:
+
+- **Familiar**: almost everybody has felt it, or could tomorrow, and understands the first picture without an explanation. Rare or technical events lose people, however well they are drawn.
+- **Not worn out**: search for recent short videos on the same topic. Many with few views means crowded; a few with many views means there is demand. A topic everybody already makes needs a new angle, or drop it.
+
+Let the user say yes to the topic before you draw. A finished video on a topic they do not believe in is wasted work.
+
 ## Beats for 32 s
 
 | Seconds | Beat |
