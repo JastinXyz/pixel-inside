@@ -28,3 +28,4 @@ Changes to the skill only. Notes about single videos live with the videos, outsi
 - 2026-12-27: Documented beat-synced contact, tapered scars, continuous pullbacks and sound-on review across the whole ending. No renderer changes.
 - 2026-12-27: README rewritten with cover strips and links to both accounts. Added `lib/view.mjs` and rules for steady pixel size, rider view, healing steps and muffled music inside the body.
 - 2026-12-27: README redesigned: demo GIF, pixel title and icons, cover rows for both accounts, `npx skills add` for any coding agent (not tried yet), folder tree.
+- 2026-12-27: Added rules for toes, for causes behind breaking and appearing things, and a frame-by-frame check for pop-ins. No renderer changes.

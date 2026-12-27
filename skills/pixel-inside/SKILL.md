@@ -35,6 +35,7 @@ Everything on screen is drawn by code (plus an optional reference picture turned
 - Never mix the watermark into `frame(t)`. It is added by `publish.mjs`, so the clean video stays clean.
 - `frame(t)` is a pure function of time. No state between frames, no `Math.random` (use `hash`). This is what makes rewind, parallel rendering and the loop work.
 - Text is 1-2 simple words per label (English, or the audience's own slang for a local topic), about 10 labels, plus the time tag. No subtitles: if a scene needs a sentence, fix the drawing.
+- Nothing appears, vanishes or breaks without a visible cause and a way in or out. See “Nothing appears or breaks without a cause” in `references/drawing.md`.
 - Whenever the location changes, show how we got there. For cutaways, use the shared `callouts` for tracked pointers, `inset` for a synchronized outside view and `timeTag` for white playback arrows. Check all three before rendering (see “Cutaway overlays” in `references/drawing.md`).
 - The hit in the opening scene must hurt to look at: skin stretches, splits and snaps back, and the body part flinches. See "The hit seen from outside" in `references/drawing.md`.
 - Code draws the inside. Do not hand-draw whole people, vehicles or city streets: viewers spot every wrong proportion.

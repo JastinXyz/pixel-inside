@@ -21,6 +21,7 @@ From `skills/pixel-inside/examples/bone`: `node video.mjs still OUT.png t...`, `
 - This repo holds only the skill. Videos, topics, view numbers and account decisions stay outside it; bring back only tools and rules that help any video.
 
 ## Status
+- Drawing rules cover toes that grow out of the foot, and a visible cause for everything that appears or breaks.
 - Impact review ties picture and percussion to shared beats, follows marks through healing and checks the entire return shot with sound.
 - Repeated impacts track the contact path on the body and preserve cut order across views.
 - Cutaway review covers tracked pointers, synchronized outside views and white time arrows.

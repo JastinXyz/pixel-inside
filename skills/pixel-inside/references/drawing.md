@@ -99,6 +99,8 @@ These fail most often, so draw them large and look at them.
 - Draw the bare leg alone in 4 or 5 poses (straight, slightly bent, 90 degrees, kneeling) and judge that before adding clothes and wounds: they hide mistakes from you, not from the viewer.
 - Shorts end at mid-thigh, so the thigh and the calf can both be seen.
 - Other limb seen whole (foot, arm): trace ONE outline of 30 or more points that includes the joints: knee, calf bulge, narrow ankle, heel, arch. Light it from a blurred copy of the shape in 5 or 6 hard steps without dither, then draw kneecap, tendon, muscle edge, ankle bone, toes and nails on top. A tube with a width per point reads as a sausage; keep that for a limb that is mostly hidden.
+- Toes grow out of the foot. Start each toe far back under the skin of the foot, give it an outline only from the gap between two toes forward, and mix both skins behind that point. Toes that begin with their own outline look like claws or a shell glued on. From the outer side the little toe is nearest and lowest, and each next toe reaches further forward. From the inner side one thick big toe hides the others.
+- View every new body part alone on a plain background at the three sizes the video uses (close, middle, far), without water, blood or labels over it. Do the same for the limb in the background: the closing shot often shows it large.
 - Check the pose first: what does the body rest on, which way do knee and foot point, what is in front of what?
 - Back of a hand, large and fingers up: use `bakeHand(s, {swell, curl, glove})` and `drawRelief`, s = pixels per millimeter. It is a left hand seen from the back; other views still have to be drawn.
 - Hand in another pose: trace each part as its own outline (thumb, index finger, rest of the hand), give each a `relief`, add knuckles, creases and nails, then draw them from back to front. An object goes between the parts. `warp` in `drawRelief` squashes a finished part.
@@ -156,6 +158,19 @@ The inside has to look as alive as the outside. Check these before calling it do
 - Follow the body's answer step by step, each with its own drawing: nerves fire, vessels bleed, squeeze shut, platelets plug the ends, a fibrin net forms, white cells eat germs.
 - Give the repair as many visible steps as the damage: treatment, builder cells and new capillaries crossing the closed gap, new bone, new surface. While the inside heals, let the inset show the same body part from outside (stitches, old nail gone, new nail growing).
 - Do not let a wound close by itself when the source says it needs surgery. Show the treatment (rinse, cover, graft, stitches).
+
+## Nothing appears or breaks without a cause
+
+Viewers notice when something is suddenly there, or suddenly in pieces, even if every still looks right.
+
+- Breaking takes four visible steps: something pulls or bends it, a crack runs across it, it snaps with crumbs, and the pieces move on from exactly the pose they had. If a thing breaks twice, show what caused the second break too (tweezers tug twice, the cracks grow with each tug, then it crumbles).
+- The label names the event at the moment it happens, not a stage later.
+- Everything needs a way in and a way out: tools slide in from the edge, grip, work and leave; cells squeeze out of a vessel and go back into it; thread follows a needle and is pulled out later; a new background wipes in.
+- Use one tool that goes from place to place, not a copy at every place.
+- Looping particles (drops, bubbles, sparks, signals): compute when each one was born and skip those born before the event started. Otherwise a full cloud is there on the first frame. Grow each one from nothing and shrink it to nothing at the end of its life.
+- Things that move along a line need positions between its points. Taking the nearest point makes them hop.
+- If a speed changes over time, add up the distance. Multiplying time by the changing speed makes everything jump.
+- Check it by measuring, not only with stills: hold the camera still, render every frame of the inside, and list the areas whose colours were nowhere within 3 pixels one frame earlier. Each hit on the list must be an impact, a cut or a wipe you planned. Split the time range over parallel processes.
 
 ## Impact timing and loop review
 
