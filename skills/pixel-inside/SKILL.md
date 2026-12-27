@@ -19,7 +19,7 @@ Everything on screen is drawn by code (plus an optional reference picture turned
 8. **Make the upload files.** Ask the user once if they want a watermark and which handle (optional, skip if they say no). Then `node lib/publish.mjs video.mp4 cover.png [handle]` writes:
    - `video-tiktok.mp4`: TikTok and Instagram logos plus the handle. The cover replaces the first 2 frames, because TikTok only takes a cover from the video itself. Length, sound and loop stay the same.
    - `video-instagram.mp4`: only the Instagram logo plus the handle. The cover is uploaded separately.
-9. **Hand over** the video and ask the user to watch once with sound: you cannot hear the audio.
+9. **Hand over** the video and ask the user to watch once with sound: you cannot hear the audio. If another finished video is waiting, suggest posting them on different days, so their first-day numbers can be compared. Do not claim that this brings more views.
 
 ## Rules
 
