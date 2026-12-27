@@ -1,70 +1,101 @@
-# pixel-inside
+<div align="center">
 
-An agent skill that makes pixel-art "what happens inside" videos for TikTok, Reels and Shorts. You name a topic, and your coding agent draws the accident, zooms into the body, and shows the damage and the healing.
+<img src="docs/title.png" width="480" alt="pixel-inside">
 
-Pictures, music and sound effects all come from code. There is no video model, no render fee and nothing to install from npm.
+**Name an accident. Get a pixel-art video of what it does inside the body.**<br>
+A skill for Claude Code, Codex and other coding agents.<br>
+Pictures, music and sound all come from code.
 
-## Made with it
+<img src="docs/demo.gif" width="100%" alt="Four videos side by side: a zipline burn, a werewolf hand, a bare hand in space and a kraken, each shown from outside and then from inside">
 
-**unrendered.lab**: what everyday accidents do inside your body.<br>
-[TikTok](https://www.tiktok.com/@unrendered.lab) · [Instagram](https://www.instagram.com/unrenderedlab/)
+</div>
 
-[![Five unrendered.lab covers: propeller, space, Everest, zipline and hangnail](docs/unrendered-lab.png)](https://www.tiktok.com/@unrendered.lab)
+## <img src="docs/icons/play.png" width="28" height="28" align="top" alt=""> Watch the videos
 
-**unshadedlab**: what superpowers and monsters would do to a real body.<br>
-[TikTok](https://www.tiktok.com/@unshadedlab) · [Instagram](https://www.instagram.com/unshadedlab/)
+**unrendered.lab** · Everyday accidents &nbsp; <a href="https://www.tiktok.com/@unrendered.lab"><img src="docs/icons/tiktok.png" width="20" height="20" align="top" alt=""> TikTok</a> &nbsp; <a href="https://www.instagram.com/unrenderedlab/"><img src="docs/icons/instagram.png" width="20" height="20" align="top" alt=""> Instagram</a>
 
-[![Five unshadedlab covers: laser eyes, werewolf, zombie bite, vampire and kraken](docs/unshadedlab.png)](https://www.tiktok.com/@unshadedlab)
+<a href="https://www.tiktok.com/@unrendered.lab"><img src="docs/unrendered-lab.png" width="100%" alt="Covers: hangnail, Everest in shorts, boat propeller, bare hand in space, zipline"></a>
 
-## Use it
+**unshadedlab** · Superpowers and monsters, if they were real &nbsp; <a href="https://www.tiktok.com/@unshadedlab"><img src="docs/icons/tiktok.png" width="20" height="20" align="top" alt=""> TikTok</a> &nbsp; <a href="https://www.instagram.com/unshadedlab/"><img src="docs/icons/instagram.png" width="20" height="20" align="top" alt=""> Instagram</a>
 
-You need [Claude Code](https://claude.com/claude-code), [Node](https://nodejs.org) 20+ and [ffmpeg](https://ffmpeg.org).
+<a href="https://www.tiktok.com/@unshadedlab"><img src="docs/unshadedlab.png" width="100%" alt="Covers: zombie bite, vampire, laser eyes, kraken, werewolf"></a>
+
+## <img src="docs/icons/make.png" width="28" height="28" align="top" alt=""> Make your own
+
+Add the skill. It works with Claude Code, Codex, Cursor, Gemini CLI, OpenCode and other coding agents:
+
+```bash
+npx skills add JastinXyz/pixel-inside -g
+```
+
+Then ask your agent:
+
+```text
+make a pixel-inside video about a cavity being drilled
+```
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top">
+<img src="docs/icons/ask.png" width="48" alt=""><br>
+<b>You name the accident</b><br>
+Your agent checks the facts and plans the story
+</td>
+<td width="33%" align="center" valign="top">
+<img src="docs/icons/look.png" width="48" alt=""><br>
+<b>You approve the frames</b><br>
+Say what looks wrong before the full render
+</td>
+<td width="33%" align="center" valign="top">
+<img src="docs/icons/film.png" width="48" alt=""><br>
+<b>You get the files</b><br>
+Looping video, cover and caption, ready for TikTok and Instagram
+</td>
+</tr>
+</table>
+
+You need [Node](https://nodejs.org) 22.20+ and [ffmpeg](https://ffmpeg.org). Watch the video with sound before you post: your agent cannot hear it.
+
+## <img src="docs/icons/bone.png" width="28" height="28" align="top" alt=""> Render the included example
+
+A broken bone, from the snap to the healed arm. Simplified, not medical advice.
+
+<img src="docs/preview.png" width="100%" alt="Six frames from the broken bone example">
 
 ```bash
 git clone https://github.com/JastinXyz/pixel-inside
-mkdir -p ~/.claude/skills
-cp -r pixel-inside/skills/pixel-inside ~/.claude/skills/
-```
-
-Then ask Claude Code:
-
-> make a pixel-inside video about a cavity being drilled
-
-The agent researches the topic, shows you still frames to approve, then renders:
-
-- a clean 1080x1920 video at 60 fps, about 32 seconds, that loops
-- a TikTok and an Instagram version, with your handle as a watermark if you want one
-- a cover, and a caption written for search
-
-Watch it once with the sound on before you post. The agent cannot hear the audio.
-
-## Render the example
-
-The repo includes one full video, a broken bone healing:
-
-![Frames from the broken bone example](docs/preview.png)
-
-```bash
 cd pixel-inside/skills/pixel-inside/examples/bone
+
 node video.mjs still frames.png 0.5 6.4 10.6 18 23   # a few frames
-node video.mjs check                                  # blank frames and loop seam
-node video.mjs video bone.mp4                         # full render
+node video.mjs check                                 # blank frames and loop seam
+node video.mjs video bone.mp4                        # full render
 ```
 
-It is simplified for a general audience and is not medical advice.
+## <img src="docs/icons/folder.png" width="28" height="28" align="top" alt=""> Find your way around the code
 
-## What is in the repo
+To see how a video is made, start with [`SKILL.md`](skills/pixel-inside/SKILL.md). To make one by hand, copy [`template/video.mjs`](skills/pixel-inside/template/video.mjs).
 
-Everything is in `skills/pixel-inside/`:
-
-| Path | What |
-|---|---|
-| `SKILL.md` | Workflow and rules the agent follows |
-| `references/` | How to pick a topic, structure the story, draw and mix the sound |
-| `lib/` | Drawing engine, camera, flesh, hands and legs, labels, music and sound effects, upload files |
-| `template/` | Smallest complete video to start from |
-| `examples/bone/` | The broken bone video |
+```text
+skills/pixel-inside/
+├── SKILL.md               the workflow your agent follows
+├── references/
+│   ├── story.md           pick a topic and pace the video
+│   └── drawing.md         draw, animate and mix the sound
+├── lib/
+│   ├── engine.mjs         draws the pixels
+│   ├── view.mjs           keeps pixels the same size while the camera zooms
+│   ├── kit.mjs            camera, transitions, labels and video export
+│   ├── beat.mjs           music and sound effects
+│   ├── flesh.mjs          skin and wounds
+│   ├── hand.mjs           a hand, bare or gloved
+│   ├── leg.mjs            a leg and a running shoe
+│   ├── surface.mjs        cloth and metal
+│   ├── sprite.mjs         turns a photo into pixel art
+│   └── publish.mjs        makes the TikTok and Instagram files
+├── template/              the smallest complete video, copy this to start
+└── examples/bone/         the broken bone video
+```
 
 ## License
 
-MIT
+[MIT](LICENSE)
