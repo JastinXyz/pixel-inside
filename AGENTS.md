@@ -13,7 +13,7 @@ Edge over AI video tools: deterministic, free to render, consistent style.
 | docs/roadmap.md | picking the next task |
 
 ## Commands
-From `skills/pixel-inside/examples/bone`: `node video.mjs still OUT.png t...`, `check`, `video OUT.mp4`. Run `check` on the example and the template after touching `lib/`, and `node lib/sprite.test.mjs` after touching the sprite tool, `node lib/leg.test.mjs` after touching the leg tool, `node lib/hand.test.mjs` after touching the hand tool.
+From `skills/pixel-inside/examples/bone`: `node video.mjs still OUT.png t...`, `check`, `video OUT.mp4`. Run `check` on the example and the template after touching `lib/`, and `node lib/sprite.test.mjs` after touching the sprite tool, `node lib/leg.test.mjs` after touching the leg tool, `node lib/hand.test.mjs` after touching the hand tool, `node lib/view.test.mjs` after touching the zoom tool.
 
 ## Working rules
 - No dependencies: Node standard library and ffmpeg only.

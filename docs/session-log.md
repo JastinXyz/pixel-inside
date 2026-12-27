@@ -26,3 +26,4 @@ Changes to the skill only. Notes about single videos live with the videos, outsi
 - 2026-12-27: Added a cutaway review step for tracked labels, synchronized 2× insets and white playback arrows. Documentation only.
 - 2026-12-27: Added continuity checks for repeated impacts and matching section geometry.
 - 2026-12-27: Documented beat-synced contact, tapered scars, continuous pullbacks and sound-on review across the whole ending. No renderer changes.
+- 2026-12-27: README rewritten with cover strips and links to both accounts. Added `lib/view.mjs` and rules for steady pixel size, rider view, healing steps and muffled music inside the body.
