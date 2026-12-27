@@ -6,6 +6,8 @@
 `lib/flesh.mjs`: `stab` and `bloodRun` (see "The hit seen from outside"), and `bakeFlesh(w, h, outlines)`, lit skin from traced outlines. `lib/leg.mjs`: `drawLeg drawShoe kneeOf`, a bare leg and a running shoe from the side in real proportions, for any pose (see "Hands and limbs").
 `lib/hand.mjs`: `bakeHand drawRelief`, the back of a large hand, bare, swollen or in a space glove, and `relief` for any other pose or body part.
 
+`lib/view.mjs`: `View dot ramp`, a buffer that keeps one pixel size on screen while the camera zooms (see "Pixel size").
+
 `lib/surface.mjs`: `shade fold` for cloth, `beam pipe` for metal and grips (see "Clothes and machines").
 
 On `bakeFlesh`: overlapping outlines (hand and fingers) merge into one shape. For a face, pass `grain` 0 (last argument) and draw the light and shadow planes yourself: the default grain looks like dirt on a large area.
@@ -27,10 +29,18 @@ If the cause disappears at phone size, widen the view or simplify competing text
 - Tissue: `cells()` bakes Voronoi cells once. Bake static texture at startup, animate by sampling it with an offset.
 - Outside is bright (sky, teal, warm skin). Inside is saturated on dark. Put pale things against dark red.
 - Growth and decay: compare a per-pixel order (noise + distance) with a 0..1 progress value.
-- Keep the outside pixel grid steady through zooms: one drawn pixel covers 5×5 screen pixels at 1080×1920. For a fixed view a 320-wide scene at camera scale 1 is fine. For a zoom, project positions and sizes into a 216×384 buffer **before drawing**, then `blit(screen, [108,192,1])`. Enlarging an already drawn frame at 2.4× makes each pixel 12×12. Do not blur it to compensate.
-- Sample relief at enough resolution for the closest view. Trace the silhouette after projection so a thin outline cannot break up. At macro scale redraw curved edges, highlights and folds instead of enlarging the wide shot. Compare setup and closest contact at the same output width: the subject should grow, not the pixel steps. Keep inside camera scale at least about .86.
+- Pixel size: follow "Pixel size" below. Never enlarge an already drawn frame, and do not blur it to compensate.
+- Sample relief at enough resolution for the closest view. Trace the silhouette after projection so a thin outline cannot break up. At macro scale redraw curved edges, highlights and folds instead of enlarging the wide shot. Compare setup and closest contact at the same output width: the subject should grow, not the pixel steps.
 - Take the colours from the real place: space is black with a blue planet, a kitchen is not a sunset. Use one warm glow on dark only where the topic has it (lava, fire, evening). The main body part fills the frame and stands out from the background, so dim clouds, foam or walls that share its colour.
 - Swarms: position is a formula of `i` and `t`, with `hash(i, n)` for variety.
+
+## Pixel size
+
+- Use one size for the whole video, outside and inside, also during zooms: 4 screen pixels per drawn pixel (270×480 buffer). 5 looked coarse in busy scenes, and about 3.7 with a blurred background looked too smooth. Keep hard edges and limited colors at every size.
+- Most of the "too pixelated" feeling comes from zooming into a finished picture: at camera scale 1.7 a 5 px drawing becomes 8.5 px blocks. Draw the cutaway through `View` from `lib/view.mjs` (`look` takes the same camera as `callouts`), then `blit(view, [135, 240, .8])`. Bake static tissue at two or three sizes and sample the nearest one.
+- Texture belongs to the object. Noise, stripes and stains computed from screen x, y slide over the skin during a zoom and look like cloth. Convert the pixel back to the units of the body part first (`View` does this for color functions; in a ray scene, intersect the ray with the surface). Only dither follows the screen grid. Check with three stills of one zoom: the same spot must keep the same mark.
+- Fine repeating lines (treads, grilles, small letters) in a wide shot break into noise. Draw only that background at twice the size, average it, then snap it back to a limited palette. Keep the body part and its outline hard. Merge ribs that would be narrower than about 4 drawn pixels.
+- A raw nail bed or open flesh is uneven and wet: darker at the rim, blotches, a few small highlights. Even parallel stripes read as fabric.
 
 ## Layout (1080x1920)
 
@@ -66,6 +76,8 @@ writeFileSync('ref.json', JSON.stringify(m))   // later: drawSprite(buf, m, x, y
 - Leave 200 px or more of width for the object, and give the wall a middle tone so dark parts stay readable.
 
 - Start in motion and with depth. A still, flat side view as the first picture looks like a diagram. Showing the ride or the fall from the person's own eyes, with things that rush past in perspective, tells the place and the danger at once.
+- Through the person's own eyes: put the camera where the eyes really are, above the feet and slightly behind the toes. Then the feet stand at the bottom edge and the danger comes from above. A camera behind the heels puts huge shins or trouser legs in front of the feet. Hold this view about a second before zooming, so the place can be read.
+- Do not mix views in one picture: a foot from the side on a floor seen from above cannot be read. Use one camera for the body part, the floor and the danger, also in the close-up.
 - Name the place in the first frame when it could be mistaken: a sign plus the real equipment and surroundings.
 - A hard object seen at an angle is a solid: give it real sizes, use the camera of the scene, and find each pixel with a ray (or project the corners). Never skew a side-view drawing and add a fake edge: the wrong side shows and the far end does not get smaller. Check which faces the viewer can see (from below: the underside, not the top).
 - Two views of one scene are joined by one fast turn, smeared sideways for about 0.2 s. For a zoom, use one unbroken push.
@@ -142,6 +154,7 @@ The inside has to look as alive as the outside. Check these before calling it do
 - Give the inside its own time: about 25 s for a deep injury, however long the opening is. Fill it with new events, not slower ones, and give each label about a second.
 - Start inside with a short tour of the healthy layers: dim everything except the layer that is named. After that the viewer understands what gets destroyed.
 - Follow the body's answer step by step, each with its own drawing: nerves fire, vessels bleed, squeeze shut, platelets plug the ends, a fibrin net forms, white cells eat germs.
+- Give the repair as many visible steps as the damage: treatment, builder cells and new capillaries crossing the closed gap, new bone, new surface. While the inside heals, let the inset show the same body part from outside (stitches, old nail gone, new nail growing).
 - Do not let a wound close by itself when the source says it needs surgery. Show the treatment (rinse, cover, graft, stitches).
 
 ## Impact timing and loop review
@@ -161,7 +174,8 @@ For anything that gets hit, squeezed, bitten or dropped: a face, hand, leg, or a
 - Throw off what fits the part (spit, water, dust, blood) and leave a mark afterwards (redness, print of the object, swelling).
 - Give each beat its own sound: hit, low rumble during the hold, crack at the damage, release.
 - Use `studio(dur)` from `lib/beat.mjs` for the sound: music and effects have separate buses, effects lose their piercing highs, music dips a little under an effect instead of stopping, and the result lands near -14 LUFS. If effects cover the music, use `studio(dur,{fx:.62,duck:.1})`: `fx` is the level of all effects, `duck` is how far they turn the music down.
-- Never switch the music off during the action. Change its parts with `groove([[from, to, 'parts']])`: thin before the hit, full after it.
+- Never leave the action silent: when the tune stops, a drone or heartbeat takes over. Change the parts of the music with `groove([[from, to, 'parts']])`: thin before the hit, full after it.
+- Inside the body, a cheerful tune breaks the immersion. During the damage use only a low drone, a heartbeat and the hits. Bring the tune back softly with the first repair and let it grow until the loop. In `groove`, leave out the parts `a`, `l` and `t` there.
 - Make at least two moments where the effects are the drums: put the damage (bites, cracks) and the repair (layers, bones, stitches) on the 120 bpm grid (`grid(t)`, a sixteenth is .125 s) in the picture too, and give the accents a note from `chord(t)`. Lead into them with `riser`, and leave a short gap after the biggest hit.
 - The hook must not get stiff because of the beat. Open with one single big hit (`boom`, strong flinch, close camera) and a quarter second without music, then let the attack speed up freely with only its accents on the grid, and bring the full music in when the damage is revealed.
 - `node video.mjs audio OUT.wav` prints the level of music and effects for every second. Effects may be up to about 4 dB louder at the biggest hits; elsewhere music leads. Check loudness with ffmpeg `ebur128`.

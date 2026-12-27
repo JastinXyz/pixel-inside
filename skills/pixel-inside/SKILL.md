@@ -5,7 +5,7 @@ description: Make vertical (9:16) pixel-art explainer videos that zoom inside so
 
 # pixel-inside
 
-Everything on screen is drawn by code (plus an optional reference picture turned into pixels) at about 216x384 and scaled to 1080x1920 at 60 fps. Music and sound effects are synthesized. Needs Node 20+ and ffmpeg.
+Everything on screen is drawn by code (plus an optional reference picture turned into pixels) at 270x480 (4 screen pixels per drawn pixel) and scaled to 1080x1920 at 60 fps. Music and sound effects are synthesized. Needs Node 20+ and ffmpeg.
 
 ## Workflow
 
