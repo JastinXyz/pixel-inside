@@ -96,6 +96,10 @@ skills/pixel-inside/
 └── examples/bone/         the broken bone video
 ```
 
+## Support
+
+The skill is free. If it made you wince, you can [buy me a bandage on Ko-fi](https://ko-fi.com/unrenderedlab).
+
 ## License
 
 [MIT](LICENSE)
