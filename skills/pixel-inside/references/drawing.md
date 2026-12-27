@@ -10,13 +10,25 @@
 
 On `bakeFlesh`: overlapping outlines (hand and fingers) merge into one shape. For a face, pass `grain` 0 (last argument) and draw the light and shadow planes yourself: the default grain looks like dirt on a large area.
 
+## Visual review
+
+Before drawing, open an accepted sequence with a similar action or body part, not just the latest draft. Use the bone example if there is no series yet. Identify one technique worth reusing (outline, hinge, deformation or camera path). Reuse compatible local geometry before tracing it again. Do not import another episode's timeline.
+
+Make two strips with `node video.mjs still out.png 0.5 1 1.2 2 3 4` (replace times and filename for each). Inspect the images at phone size beside the reference, first with text and insets covered, then with them visible.
+
+- **Story:** setup, contact, consequence, wide cutaway, first internal change, next change. Point to the contact site in each. Keep a recognizable edge, joint or object across the cut. If the view turns, establish the new angle before zooming. For a signal, show the path from source to destination rather than repeating a close-up with a different label.
+- **Motion:** sample just before, during and after contact and on both sides of each zoom. Use adjacent frames for fast hits. Check that the surfaces meet, tissue moves with the force, and the aftermath stays attached. A zoom into a vessel must begin on that vessel, not a nearby nerve. Derive the zoom center from the same transformed point used to draw the target.
+
+If the cause disappears at phone size, widen the view or simplify competing texture before adding detail. If two stages look identical without words, draw the missing change or combine them. Repeat the failed strip before asking for approval. A clean `check` cannot establish any of this.
+
 ## Look
 
 - Every shape: 4-6 step color ramp, light from the top left, dithered by `ramp`, dark outline tinted toward the hue (never pure black).
 - Tissue: `cells()` bakes Voronoi cells once. Bake static texture at startup, animate by sampling it with an offset.
 - Outside is bright (sky, teal, warm skin). Inside is saturated on dark. Put pale things against dark red.
 - Growth and decay: compare a per-pixel order (noise + distance) with a 0..1 progress value.
-- Keep the pixels visible: draw outside scenes about 320 wide and show them at camera scale 1 (one drawn pixel is 5 screen pixels), and do not go below about .86 inside. Finer pixels with more detail read as a smooth cartoon, not pixel art. Blurred backgrounds have the same effect outside.
+- Keep the outside pixel grid steady through zooms: one drawn pixel covers 5×5 screen pixels at 1080×1920. For a fixed view a 320-wide scene at camera scale 1 is fine. For a zoom, project positions and sizes into a 216×384 buffer **before drawing**, then `blit(screen, [108,192,1])`. Enlarging an already drawn frame at 2.4× makes each pixel 12×12. Do not blur it to compensate.
+- Sample relief at enough resolution for the closest view. Trace the silhouette after projection so a thin outline cannot break up. At macro scale redraw curved edges, highlights and folds instead of enlarging the wide shot. Compare setup and closest contact at the same output width: the subject should grow, not the pixel steps. Keep inside camera scale at least about .86.
 - Take the colours from the real place: space is black with a blue planet, a kitchen is not a sunset. Use one warm glow on dark only where the topic has it (lava, fire, evening). The main body part fills the frame and stands out from the background, so dim clouds, foam or walls that share its colour.
 - Swarms: position is a formula of `i` and `t`, with `hash(i, n)` for variety.
 
@@ -132,6 +144,14 @@ The inside has to look as alive as the outside. Check these before calling it do
 - Follow the body's answer step by step, each with its own drawing: nerves fire, vessels bleed, squeeze shut, platelets plug the ends, a fibrin net forms, white cells eat germs.
 - Do not let a wound close by itself when the source says it needs surgery. Show the treatment (rinse, cover, graft, stitches).
 
+## Impact timing and loop review
+
+- Set one timeline of contact times and strengths for the outside action, slow-motion replay and score. Align the visible strike with the beat, not the start of the approach. At 120 BPM try successive strikes 0.5 s apart and their replay 1.5 s apart. Check rendered contact against the beat grid. Vary the strength; save the biggest accent for the deepest hit.
+- Let the strike replace a drum hit. Leave space in the groove, lead in with motion sound, land the low hit and crack together, then stagger the release sounds as individual fibres give way. Match a brief camera push and recoil to the same strength, then let the camera settle. Show tension before release instead of adding more blood or constant shake.
+- Derive each scar from its original cut in skin coordinates. Taper the ends, vary the width and preserve the skin underneath with a subtle raised highlight and shadow. Avoid uniform pink lines. Let the hand relax as the camera pulls back.
+- Plan the return as one shot. Follow the same subject from the final close-up back to the opening framing. Ease its pose, scale and position together. Bring the moving object and its sound back in before frame zero, continuing their phase across the seam. Never jump to a separate opening shot just to pass the loop test.
+- Check **every adjacent frame over the last three seconds**, including the seam. Compare sudden changes with neighboring frames and inspect outliers. The default `check` only compares the seam with the preceding step. For review, concatenate the last four seconds and the opening through the replay, with audio in the same order. Check the encoded file too; an inserted platform cover can change the first frames.
+
 ## Impacts
 For anything that gets hit, squeezed, bitten or dropped: a face, hand, leg, or an object.
 - Never cut straight from "about to hit" to "damaged". Use four beats: the threat arrives, contact is held in slow motion (about 0.7 s), the damage happens during that hold, then the part swings back and settles.
@@ -160,7 +180,8 @@ The first two seconds decide whether the viewer winces. A dark ellipse with red 
 - Damage has to explain itself in one still, without the frames before it. Torn skin starts on the body part with the same tones and no outline between them, wrinkles in the direction of the pull, tears off with raw flesh left behind, and the last fibres snap one by one. Loose lumps next to the object read as food.
 - The wound, its blood and its fibres move with the body part in every frame, also when the part is squashed or pulled away.
 - Show heat with smoke, redness and boiling cells, not with a transparent coloured oval.
-- Several hits in a row (blades, teeth) each need their own press, split and release, about 0.3 s apart. Three cuts within 0.3 s do not hurt to look at. Soft tissue bends under the object, bone stops it, the object touches the dent exactly, and the last hit gets stuck before the body part is torn free.
+- Separate repeated hits by about 0.3–0.5 s in slow motion. Show each press, split and release. Derive the mark from the moving tip in body-local coordinates, then carry it with the recoil. Vary length, depth and angle with the motion. Test each contact against its mark. Do not invent a jam or bone strike for a glancing pass.
+- For several parallel cuts, show the section line crossing them in the inset. Preserve their count, order, spacing and relative depth inside. Use the right anatomy for the new site; changing the outside alone is not enough.
 - Blunt, hot or cold damage has no hole, but the same order holds: contact, the skin resists, it gives way, the body part reacts.
 
 ## Faces
@@ -168,12 +189,20 @@ The first two seconds decide whether the viewer winces. A dark ellipse with red 
 - Proportions, front view: brow to nose base equals nose base to chin; the mouth line sits a third of the way from nose to chin; eyes are one eye-width apart.
 - Bake one face per expression (calm, sees it coming, eyes shut, in pain) and keep the teeth at the same place in all of them.
 
+## Cutaway overlays
+
+Use `lib/kit.mjs` rather than redrawing these three elements separately. Check them together at phone size, including the watermark area.
+
+- **Pointer:** For a label naming a visible feature, use `callouts(t, cam, rows)` with the actual camera and a target in scene coordinates. Update the target with the same deformation as the tissue each frame. The white line and outlined square must land on the named feature, not a nearby object. Show the full label on a dark plate for about 1.5 seconds or longer. To skip typing, pass only the active row with its start shifted one second earlier. Check the start, middle and end of each move.
+- **Time:** Use `timeTag(t, rows)` with white icons and white text. Prefix every string with `> ` for normal or slow playback, `>> ` for time jumps or `<< ` for rewind, e.g. `> SLOW MO`, `>> MINUTES`, `<< REWIND`. The helper draws the arrows; do not substitute colored text or Unicode glyphs.
+- **Mini player:** While visible, redraw the outside action from the same timeline as the cutaway. Match contact, recoil and healing. Compare several enlarged crops within each action: the subject must change, not just the marker or frame. Hide the inset if it has nothing useful to show.
+
 ## Status inset
 
 The small picture in the corner gets looked at closely, so a rough icon of a few blocks is not enough.
 
 - Reuse the detailed body part from the outside scene (nails, creases, veins, shading) instead of drawing a simpler second one.
-- Use finer pixels than the main scene: a buffer of about 120x160 with `inset(src, q, 2)`. The third argument is the screen size of one pixel, default 5.
+- Use finer pixels than the main scene: a 112×136 buffer by default (up to 120×160 for a taller subject) with `inset(src, q, 2)`. The third argument is the screen size of one pixel, default 5.
 - Scaling the drawing down drops parts of its outline. Redraw the outline afterwards, on every filled pixel that touches the background.
 - Show the whole part with a margin: no cut-off fingertips, and the wound and the object in it both inside the frame.
 - Give it a plain dark background with a faint grid, so it stands apart from the tissue behind it.

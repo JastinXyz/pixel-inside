@@ -21,3 +21,8 @@ Changes to the skill only. Notes about single videos live with the videos, outsi
 - 2026-12-24: Moved notes about single videos out of this repo.
 - 2026-12-24: `studio` in `lib/beat.mjs` takes `fx` and `duck` to keep music above the effects; default sound unchanged. New drawing rules: visible pixels, believable accidents, boot openings, several hits in a row.
 - 2026-12-24: Colour rule in `drawing.md` changed: colours follow the real place instead of one glowing colour on dark.
+- 2026-12-27: Added reference comparison and two still strips for checking contact, internal changes and zoom continuity before full production. No renderer changes.
+- 2026-12-27: Documented fixed-grid outside zooms, projected contours and macro redraws in drawing.md.
+- 2026-12-27: Added a cutaway review step for tracked labels, synchronized 2× insets and white playback arrows. Documentation only.
+- 2026-12-27: Added continuity checks for repeated impacts and matching section geometry.
+- 2026-12-27: Documented beat-synced contact, tapered scars, continuous pullbacks and sound-on review across the whole ending. No renderer changes.
